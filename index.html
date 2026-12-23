@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>てならいコード</title>
+<meta name="description" content="ブラウザだけでJavaScriptの基礎を学べる無料の自習サイト。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;700&family=Noto+Sans+JP:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#221f1c);--ink:light-dark(#141210,#eeeae4);--mute:light-dark(#5d5852,#aaa298);--line:light-dark(#d3cec6,#3a3530);--acc:#c8371e;--acc-ink:light-dark(#b02f18,#f07a60);--code:#1b1917;--codeink:#f1ece4;--ok:light-dark(#1a7343,#62d394);--ng:light-dark(#b02f18,#f07a60);--f:"Schibsted Grotesk","Noto Sans JP",system-ui,sans-serif;--m:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--f);overflow-x:clip;font-variant-ligatures:none}textarea,pre{font-variant-ligatures:none}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-family:var(--m);font-size:.92em;background:light-dark(#efece7,#2c2824);padding:.1em .35em;border-radius:4px}
+a{color:inherit}
+button,.btn{font:700 15px/1 var(--f);min-height:44px;padding:0 18px;border-radius:8px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+button:hover{border-color:var(--ink)}
+.btn,button.btn{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:hover{filter:brightness(1.08)}
+button.link{border:0;background:none;text-decoration:underline;color:var(--mute);padding:0 8px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.top{background:var(--ink);color:var(--bg)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;max-width:1600px}
+.logo{font-weight:700;font-size:20px;text-decoration:none;letter-spacing:.01em}
+.logo b{color:var(--acc)}
+.prog{font-size:14px;opacity:.85}
+.hero{background:var(--acc);color:#fff}
+.hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center;padding:56px 20px 64px}
+.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.08;margin:0 0 18px}
+.hero p{max-width:34em;margin:0 0 26px;font-size:17px}
+.hero .btn{background:#fff;color:#141210;border-color:#fff;min-height:52px;font-size:16px}
+.hero .stat{margin:16px 0 0;font-size:14px;opacity:.9}
+.mock{background:var(--code);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.35);overflow:hidden;color:var(--codeink)}
+.mock .tabs{display:flex;gap:6px;padding:10px 12px;background:#2a2724;font:13px var(--m)}
+.mock .tabs span{padding:4px 10px;border-radius:5px;background:#3a3631}
+.mock .tabs span:first-child{background:var(--code)}
+.mock .body{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.mock pre{margin:0;padding:18px 16px;font:13px/1.75 var(--m)}
+.mock .k{color:#f08a6e}.mock .s{color:#e8c46a}.mock .f{color:#8fc3ff}.mock .c{color:#8c857b}
+.mock .pv{background:#fff;color:#141210;padding:18px;border-left:1px solid #000;position:relative}
+.mock .pv h3{margin:0 0 6px;font-size:20px}.mock .pv p{margin:0 0 10px;font-size:14px}
+.mock .pv button{min-height:34px;font-size:13px;background:#141210;color:#fff;border:0}
+.mock .badge{position:absolute;right:14px;bottom:14px;background:var(--acc);color:#fff;font-weight:700;font-size:13px;padding:6px 12px;border-radius:99px}
+.courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;padding:44px 20px 64px}
+.course{background:var(--panel);border-radius:14px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.ch{padding:22px 22px 18px;border-top:8px solid var(--c)}
+.ch .tag{font:700 13px var(--m);color:var(--c)}
+.ch h2{margin:4px 0 6px;font-size:24px;line-height:1.2}
+.ch p{margin:0 0 14px;color:var(--mute);font-size:15px}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--c)}
+.ch small{display:block;margin-top:6px;color:var(--mute);font-size:13px}
+.ls{list-style:none;margin:0;padding:6px 10px 14px;border-top:1px solid var(--line)}
+.ls a{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:8px;text-decoration:none;min-height:44px}
+.ls a:hover{background:var(--bg)}
+.ls .n{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 13px var(--m);border:1.5px solid var(--line)}
+.ls a.done .n{background:var(--ok);border-color:var(--ok);color:#fff}
+.lesson{max-width:1600px;padding-top:18px;padding-bottom:40px}
+.crumb{font-size:14px;color:var(--mute);margin-bottom:14px}
+.crumb a{color:var(--mute)}
+.slide{background:var(--panel);border-radius:14px;border:1px solid var(--line);max-width:860px;margin:0 auto;padding:32px clamp(20px,4vw,48px) 26px;min-height:440px;display:flex;flex-direction:column}
+.dots{display:flex;gap:6px;margin-bottom:18px}.dots i{height:6px;flex:1;max-width:60px;border-radius:9px;background:var(--line)}.dots i.on{background:var(--acc)}
+.slide h2{font-size:clamp(26px,3.4vw,36px);line-height:1.15;margin:0 0 14px}
+.slide p{font-size:17px;max-width:40em;margin:0 0 18px}
+.code{background:var(--code);color:var(--codeink);border-radius:10px;padding:16px 18px;font:15px/1.7 var(--m);margin:0 0 18px;white-space:pre}
+.snav{margin-top:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:12px}
+.snav .sp{flex:1}
+.work{display:grid;gap:14px;grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr) minmax(0,1fr)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;overflow:hidden}
+.task{padding:18px 20px}
+.task h2{margin:0 0 6px;font-size:22px;line-height:1.25}
+.task .lbl{font:700 13px var(--f);color:var(--acc-ink);margin:0}
+.task p{margin:0 0 14px}
+.req{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:6px}
+.req li{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;background:var(--bg);font-size:15px}
+.req li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;border:2px solid var(--line)}
+.req li.y::before{background:var(--ok);border-color:var(--ok)}
+.req li.y{color:var(--ok)}
+.req li.n::before{border-color:var(--ng)}
+.req li.n{color:var(--ng)}
+details{border-top:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:700;min-height:32px;display:flex;align-items:center}
+details .code{margin:10px 0}
+.task .fixed{font-size:13px;padding:12px 14px}
+.bar2{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 14px;border-bottom:1px solid var(--line);font:600 13px var(--m);color:var(--mute);min-height:52px}
+.bar2 .sp{flex:1}
+.bar2 button{min-height:36px;font-size:13px;padding:0 12px}
+.ed{background:var(--code);border-color:var(--code)}
+.ed .bar2{color:#b5ada2;border-color:#34302b}
+.ed .bar2 button{background:#2c2824;color:var(--codeink);border-color:#45403a}
+textarea{flex:1;width:100%;min-height:380px;resize:vertical;border:0;background:var(--code);color:var(--codeink);font:15px/1.7 var(--m);padding:14px 16px;tab-size:2;outline:none;white-space:pre;overflow:auto}
+textarea:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--acc)}
+.acts{display:flex;gap:10px;padding:10px;border-top:1px solid #34302b;justify-content:flex-end;flex-wrap:wrap}
+.acts button:not(.btn){background:#2c2824;color:var(--codeink);border-color:#45403a}
+.out iframe{border:0;width:100%;flex:1;min-height:240px;background:#fff}
+.con{margin:0;padding:12px 14px;font:14px/1.6 var(--m);min-height:120px;flex:1;white-space:pre-wrap;overflow-wrap:anywhere;background:light-dark(#faf9f7,#1c1a18)}
+.con .e{color:var(--ng)}.con .m{color:var(--mute)}
+.out .bar2+.con{min-height:240px}
+.out iframe+.bar2{border-top:1px solid var(--line)}
+.out iframe~.con{min-height:110px;flex:0 0 auto;max-height:200px}
+.msg{min-height:24px;margin:0;font-weight:700;color:var(--ng);font-size:15px}
+.dh{margin:10px 0 6px;font-weight:700;font-size:14px}.dt{border-collapse:collapse;font:13px/1.5 var(--m);margin:0 0 12px;width:100%}.dt th,.dt td{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}.dt th{font-family:var(--f)}.dy{color:var(--ng)}.dz{color:var(--ok)}.dn{font-size:13px;color:var(--mute);margin:8px 0}.dc span{display:block;min-height:1.7em}.dm{background:rgba(240,122,96,.25)}.dp{background:rgba(98,211,148,.22)}
+.kg{max-width:960px;padding-top:28px;padding-bottom:40px}.kg h1{font-size:clamp(28px,4vw,40px);margin:0 0 8px}.kg>p{color:var(--mute);margin:0 0 20px}.kg h2{font-size:20px;margin:28px 0 10px;border-left:6px solid var(--acc);padding-left:10px}.kgl{display:grid;gap:10px}.kgi{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}.kgs{font:700 22px/1.3 var(--m);color:var(--acc-ink);overflow-wrap:anywhere}.kgi b{display:block}.kgi p{margin:2px 0 6px;font-size:15px}.kgi .code{margin:0;font-size:13px;padding:8px 12px;white-space:pre-wrap}.top a.kl{color:inherit;font-size:14px;margin-right:16px}
+.ov{position:fixed;inset:0;background:rgba(20,18,16,.55);display:grid;place-items:center;padding:20px;z-index:9}
+.okbox{background:var(--panel);border-radius:16px;padding:34px 30px 26px;max-width:420px;width:100%;text-align:center;border-top:8px solid var(--ok)}
+.okbox h2{font-size:40px;margin:0 0 6px;line-height:1.1}
+.okbox p{margin:0 0 22px;color:var(--mute)}
+.okbox .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.foot{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding:20px 0 30px}
+@media(max-width:1100px){.work{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.task{grid-column:1/-1}}
+@media(max-width:760px){.hero-in{grid-template-columns:minmax(0,1fr);padding:40px 20px 44px}.work{grid-template-columns:minmax(0,1fr)}textarea{min-height:300px}}
+@media(prefers-reduced-motion:no-preference){.ov .okbox{animation:pop .25s ease-out}@keyframes pop{from{transform:scale(.92);opacity:0}}}
+.stp{display:flex;gap:6px;list-style:none;padding:0;margin:8px 0 12px;flex-wrap:wrap}.stp button{min-height:36px;min-width:36px;padding:0 10px;border-radius:99px;font:700 13px var(--m);justify-content:center}.stp button.on{background:var(--acc);border-color:var(--acc);color:#fff}.stp button.y{background:var(--ok);border-color:var(--ok);color:#fff}.stp button:disabled{opacity:.45;cursor:default}
+.sok{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 12px;padding:10px 12px;border-radius:8px;background:light-dark(#e3f3ea,#1d3328);color:var(--ok);font-weight:700}
+.pk{flex:1;padding:14px 16px;color:var(--codeink);font:15px/1.7 var(--m);overflow:auto;min-height:220px}.pkc{margin:0;color:#9a9288;white-space:pre}
+.pkl{display:flex;flex-wrap:wrap;gap:6px;min-height:50px;padding:6px 8px;margin:4px 0;border:2px dashed #6b645b;border-radius:8px;align-items:center}.pkl .ph{color:#9a9288;font-family:var(--f);font-size:14px}
+.chip{min-height:40px;padding:0 12px;font:600 15px var(--m);background:#2c2824;color:var(--codeink);border:1.5px solid #5a544c;border-radius:7px}.chip:hover{border-color:var(--codeink)}.pkl .chip{background:#3a3631;border-color:#e8c46a;color:#e8c46a}
+.pool{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-top:1px solid #34302b}.pool .chip.u{visibility:hidden}.pool-l{width:100%;margin:0;color:#b5ada2;font-size:13px}
+.pkl{position:relative}.pkl .chip{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}.pkl .chip.sel{background:#e8c46a;color:#141210}.pkl .chip.drag{position:relative;z-index:2;cursor:grabbing;box-shadow:0 6px 18px rgba(0,0,0,.5);opacity:.9}.pkl .chip.rm{border-color:#f08a6e;color:#f08a6e;opacity:.6;text-decoration:line-through}.pool.drop{background:rgba(240,138,110,.12);outline:2px dashed #f08a6e;outline-offset:-4px}.fl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 18px}.fl span{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;background:var(--bg);border:1.5px solid var(--line);font-weight:700;font-size:15px}.fl span b{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#fff;font:700 13px var(--m)}.fl i{font-style:normal;color:var(--acc-ink);font-weight:700}h3.cu{font-size:17px;margin:4px 0 8px}ul.cu{margin:0 0 18px;padding-left:1.3em;font-size:16px}ul.cu li{margin:4px 0}.mk{position:absolute;width:3px;border-radius:2px;background:#f08a6e;pointer-events:none}
+.mv{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 8px;font:14px var(--f);color:#b5ada2}.mv button{min-height:40px;font-size:14px;padding:0 12px;background:#2c2824;color:var(--codeink);border-color:#5a544c}.mv button:disabled{opacity:.4}.mvh{margin:4px 0 8px;font:13px var(--f);color:#9a9288}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="#home" class="logo">てならい<b>コード</b></a><span><a class="kl" href="#kigo">記号の意味</a><span class="prog" id="prog"></span></span></div></header>
+<main id="app"><p class="wrap" style="padding-top:40px">読み込み中…</p></main>
+<div class="wrap foot">進捗と書いたコードは、このブラウザの中だけに保存されます。</div>
+<script>
+{
+const APP_HTML='<style>\n  body { font-family: sans-serif; }\n  li { margin: 6px 0; }\n  li span { cursor: pointer; margin-right: 8px; }\n  .done span { text-decoration: line-through; color: gray; }\n</style>\n<h1>ToDo</h1>\n<input id="todo" placeholder="やること">\n<button id="add">追加</button>\n<ul id="list"></ul>';
+const C = [
+{id:'js',name:'JavaScript 基礎',short:'JS',color:'#c8371e',lang:'js',file:'main.js',desc:'表示・変数・条件分岐・ループ・配列・関数。最後は面接でも定番の FizzBuzz に挑戦します。',lessons:[
+{id:'js-1',title:'コンソールに表示する',
+slides:[
+{t:'JavaScriptは「動き」の担当',b:'JavaScript は、計算したり、条件によって処理を変えたり、Webページを動かしたりできるプログラミング言語です。まずは文字を表示するところから始めます。'},
+{t:'console.log() で表示',b:'かっこの中に書いたものが、右側の「コンソール」に表示されます。文字列は <code>"</code> か <code>\'</code> で囲みます。行の終わりには <code>;</code> をつけます。',c:'console.log("こんにちは");\nconsole.log(3 + 4);'},
+{t:'文字列と数値はちがう',b:'<code>"3 + 4"</code> と囲むと文字列のまま表示され、囲まないと計算されて 7 になります。<code>//</code> から後ろはコメントで、実行されません。',c:'console.log("3 + 4"); // 3 + 4\nconsole.log(3 + 4);   // 7'}],
+task:'「Hello, JavaScript」と表示し、次の行に 12 × 8 の計算結果を表示しましょう。掛け算は <code>*</code> を使います。',
+req:[['1行目に Hello, JavaScript と表示',x=>x.logs[0]==='Hello, JavaScript'],['2行目に 96 と表示（* で計算する）',x=>x.logs[1]==='96'&&/\*/.test(x.code)]],
+hint:'console.log を2回書きます。2回目は "" で囲まずに 12 * 8 と書きます。',
+start:'// ここにコードを書きましょう\n',
+ans:'console.log("Hello, JavaScript");\nconsole.log(12 * 8);'},
+{id:'js-2',title:'変数を使う',
+slides:[
+{t:'変数は名前つきの箱',b:'<code>const</code> や <code>let</code> を使うと、値に名前をつけて何度でも使えます。',c:'const name = "さくら";\nconsole.log(name); // さくら'},
+{t:'文字列をつなぐ',b:'<code>+</code> で文字列をつなげます。バッククォートで囲む「テンプレート文字列」なら <code>${ }</code> の中に変数を埋め込めます。',c:'const name = "さくら";\nconsole.log(name + "さん、こんにちは");\nconsole.log(`${name}さん、ようこそ`);'},
+{t:'let は書き換えられる',b:'<code>const</code> は一度決めたら変えられない定数、<code>let</code> は後から値を入れ直せる変数です。迷ったらまず <code>const</code> を使い、変える必要があるときだけ <code>let</code> にします。',c:'let count = 1;\ncount = count + 1;\nconsole.log(count); // 2'}],
+task:'変数 <code>name</code> に自分の名前を入れ、name を使って「〇〇さん、こんにちは」と表示しましょう。',
+req:[['const か let で name を作る',x=>/(const|let)\s+name\s*=/.test(x.code)],['+ か ${} で name をつないで表示する',x=>/name\s*\+|\$\{\s*name\s*\}/.test(x.code)],['「〇〇さん、こんにちは」と表示',x=>x.logs.some(l=>/.+さん、こんにちは$/.test(l))]],
+hint:'const name = "自分の名前"; と書いてから、console.log(name + "さん、こんにちは"); と書きます。',
+start:'// 変数 name を作りましょう\n\n',
+ans:'const name = "たろう";\nconsole.log(name + "さん、こんにちは");'},
+{id:'js-3',title:'if文で分岐する',
+slides:[
+{t:'条件で処理を変える',b:'<code>if</code> のかっこの中が正しい（true）ときだけ、<code>{ }</code> の中が実行されます。',c:'const score = 85;\nif (score >= 80) {\n  console.log("よくできました");\n}'},
+{t:'else で「それ以外」',b:'条件に合わなかったときの処理は <code>else</code> に書きます。比べる記号には <code>&gt;=</code>（以上）、<code>&lt;</code>（未満）、<code>===</code>（等しい）、<code>!==</code>（等しくない）などがあります。',c:'const score = 50;\nif (score >= 80) {\n  console.log("よくできました");\n} else {\n  console.log("もう少し");\n}'},
+{t:'3つ以上に分けるなら else if',c:'if (score >= 80) {\n  console.log("A");\n} else if (score >= 50) {\n  console.log("B");\n} else {\n  console.log("C");\n}',b:'上から順に調べて、最初に当てはまった1つだけが実行されます。'}],
+task:'<code>score</code> が 70 以上なら「合格」、それ以外なら「不合格」と表示しましょう。score の数字を変えて、両方の表示を確かめてみましょう。',
+probe:'return typeof score!=="undefined"?score:undefined',
+req:[['if と else を使う',x=>/if\s*\(/.test(x.code)&&/else/.test(x.code)],['いまの score に合った結果を1つだけ表示',x=>{const e=x.ret>=70?'合格':'不合格';return x.logs.length===1&&x.logs[0]===e}]],
+hint:'if (score >= 70) { ... } else { ... } の形です。それぞれの { } の中に console.log を書きます。',
+start:'const score = 85;\n\n// ここに if 文を書きましょう\n',
+ans:'const score = 85;\n\nif (score >= 70) {\n  console.log("合格");\n} else {\n  console.log("不合格");\n}'},
+{id:'js-4',title:'for文でくり返す',
+slides:[
+{t:'同じ処理を何度も',b:'<code>for</code> 文は「はじめの値; 続ける条件; 1回ごとの変化」の3つをかっこの中に書きます。',c:'for (let i = 1; i <= 3; i++) {\n  console.log(i);\n}\n// 1\n// 2\n// 3'},
+{t:'i++ は「1増やす」',b:'<code>i++</code> は <code>i = i + 1</code> の省略形です。条件 <code>i &lt;= 3</code> が false になったところでくり返しが終わります。条件を書き間違えると終わらなくなるので注意しましょう。'}],
+task:'for 文を使って、1 から 10 までの数を順番に表示しましょう。',
+req:[['for 文を使う',x=>/for\s*\(/.test(x.code)],['1〜10が1行ずつ順番に表示される',x=>x.logs.join(',')==='1,2,3,4,5,6,7,8,9,10']],
+hint:'スライドの例の 3 を 10 に変えるだけです。',
+start:'// for 文で 1〜10 を表示しましょう\n',
+ans:'for (let i = 1; i <= 10; i++) {\n  console.log(i);\n}'},
+{id:'js-5',title:'配列を使う',
+slides:[
+{t:'配列は値の並び',b:'<code>[ ]</code> の中に値をカンマで並べます。番号（インデックス）は <b>0</b> から始まり、<code>length</code> で個数がわかります。',c:'const scores = [80, 65, 92];\nconsole.log(scores[0]);     // 80\nconsole.log(scores.length); // 3'},
+{t:'push で後ろに追加',c:'scores.push(70);\nconsole.log(scores); // [80,65,92,70]',b:'const で作った配列でも、中身を追加することはできます。'},
+{t:'for 文で全部たどる',b:'i を 0 から <code>length - 1</code> まで動かせば、全部の要素を順に取り出せます。',c:'for (let i = 0; i < scores.length; i++) {\n  console.log(scores[i]);\n}'}],
+task:'配列 <code>scores</code> に 100 を push で追加してから、for 文で合計を求め、「合計: 337」と表示しましょう。',
+req:[['push で 100 を追加する',x=>/\.push\(\s*100\s*\)/.test(x.code)],['for 文で足していく',x=>/for\s*\(/.test(x.code)],['「合計: 337」と表示',x=>x.logs.includes('合計: 337')]],
+hint:'for 文の中で total = total + scores[i]; と書きます。最後に console.log("合計: " + total);',
+start:'const scores = [80, 65, 92];\nlet total = 0;\n\n',
+ans:'const scores = [80, 65, 92];\nlet total = 0;\n\nscores.push(100);\nfor (let i = 0; i < scores.length; i++) {\n  total = total + scores[i];\n}\nconsole.log("合計: " + total);'},
+{id:'js-6',title:'関数をつくる',
+slides:[
+{t:'関数は処理のまとまり',b:'<code>function</code> で処理に名前をつけておくと、何度でも呼び出せます。',c:'function greet() {\n  console.log("やあ！");\n}\ngreet();\ngreet();'},
+{t:'引数と戻り値',b:'かっこの中で値を受け取り（引数）、<code>return</code> で結果を返します（戻り値）。返ってきた値は変数に入れたり、そのまま表示したりできます。',c:'function double(x) {\n  return x * 2;\n}\nconsole.log(double(5)); // 10'},
+{t:'アロー関数',b:'同じ関数を <code>=&gt;</code> を使って短く書くこともできます。DOM の章でよく使います。',c:'const double = (x) => {\n  return x * 2;\n};'}],
+task:'2つの数を受け取って合計を返す関数 <code>add</code> を作り、<code>add(2, 3)</code> の結果を表示しましょう。',
+probe:'return typeof add==="function"?add:null',
+req:[['add という関数がある',x=>typeof x.ret==='function'],['add(10, 20) が 30 を返す',x=>x.ret(10,20)===30],['add(2, 3) の結果 5 を表示',x=>x.logs.includes('5')]],
+hint:'function add(a, b) { return a + b; } と書いて、console.log(add(2, 3)); で呼び出します。',
+start:'// 関数 add を作りましょう\n\n',
+ans:'function add(a, b) {\n  return a + b;\n}\nconsole.log(add(2, 3));'},
+{id:'js-7',title:'FizzBuzz に挑戦',
+slides:[
+{t:'面接でも定番の問題',b:'1から順に数えて、3の倍数なら <b>Fizz</b>、5の倍数なら <b>Buzz</b>、両方の倍数なら <b>FizzBuzz</b>、それ以外は数をそのまま言う問題です。ここまでの for と if を組み合わせて解きます。'},
+{t:'割り算のあまり %',b:'<code>%</code> はあまりを求める記号です。あまりが 0 なら「割り切れる」、つまり倍数です。',c:'console.log(10 % 3); // 1\nconsole.log(9 % 3);  // 0 → 3の倍数'},
+{t:'条件の順番に注意',b:'15 は3の倍数でもあり5の倍数でもあります。「両方」の判定を最初に書かないと、Fizz と表示されてしまいます。'}],
+task:'1 から 15 まで FizzBuzz を表示しましょう。（1, 2, Fizz, 4, Buzz, …, 14, FizzBuzz）',
+req:[['15行表示される',x=>x.logs.length===15],['すべての行が正しい',x=>x.logs.join(',')==='1,2,Fizz,4,Buzz,Fizz,7,8,Fizz,Buzz,11,Fizz,13,14,FizzBuzz']],
+hint:'for 文の中で if (i % 15 === 0) → else if (i % 3 === 0) → else if (i % 5 === 0) → else の順に書きます。',
+start:'for (let i = 1; i <= 15; i++) {\n  // ここに条件を書きましょう\n}\n',
+ans:'for (let i = 1; i <= 15; i++) {\n  if (i % 15 === 0) {\n    console.log("FizzBuzz");\n  } else if (i % 3 === 0) {\n    console.log("Fizz");\n  } else if (i % 5 === 0) {\n    console.log("Buzz");\n  } else {\n    console.log(i);\n  }\n}'}]},
+{id:'js2',name:'JavaScript 中級',short:'JS+',color:'#1f7a72',lang:'js',file:'main.js',desc:'実務で毎日使う書き方。オブジェクト、配列メソッド、エラー処理、非同期処理と fetch によるデータ取得まで。',lessons:[
+{id:'js2-1',title:'オブジェクトで情報をまとめる',
+slides:[
+{t:'オブジェクトは「名前つきの値」の集まり',b:'<code>{ }</code> の中に <code>キー: 値</code> をカンマで並べます。ひとつのものが持つ情報（名前、年齢など）をまとめて扱えます。',c:'const user = {\n  name: "さくら",\n  age: 22,\n};\nconsole.log(user.name); // さくら'},
+{t:'値の取り出しと追加',b:'<code>.キー</code> で取り出し、代入すれば書き換えや追加ができます。<code>["キー"]</code> の書き方もあります。',c:'user.age = 23;           // 書き換え\nuser.school = "〇〇大学"; // 追加\nconsole.log(user["age"]); // 23'},
+{t:'メソッドも持てる',b:'値として関数を入れることもできます。オブジェクトの中の関数を「メソッド」と呼びます。<code>console.log</code> も、console というオブジェクトの log メソッドです。',c:'const dog = {\n  name: "ポチ",\n  bark() {\n    console.log("ワン！");\n  },\n};\ndog.bark();'}],
+task:'<code>title</code>（文字列）と <code>price</code>（数値）を持つオブジェクト <code>book</code> を作り、「〇〇は△△円です」と表示しましょう。',
+probe:'return typeof book!=="undefined"?book:undefined',
+req:[['book に title（文字列）がある',x=>typeof x.ret.title==='string'&&x.ret.title.length>0],['book に price（数値）がある',x=>typeof x.ret.price==='number'],['book.title と book.price を使って表示',x=>/book\.title/.test(x.code)&&/book\.price/.test(x.code)&&x.logs.includes(`${x.ret.title}は${x.ret.price}円です`)]],
+hint:'const book = { title: "はじめてのJS", price: 1800 }; と書き、console.log(book.title + "は" + book.price + "円です"); で表示します。price の数字は "" で囲みません。',
+start:'// オブジェクト book を作りましょう\n\n',
+ans:'const book = {\n  title: "はじめてのJS",\n  price: 1800,\n};\nconsole.log(book.title + "は" + book.price + "円です");'},
+{id:'js2-2',title:'オブジェクトの配列',
+slides:[
+{t:'現場のデータはだいたいこの形',b:'商品一覧、ユーザー一覧、投稿一覧。Web アプリが扱うデータの多くは「オブジェクトが並んだ配列」です。',c:'const products = [\n  { name: "ペン", price: 120 },\n  { name: "ノート", price: 300 },\n];\nconsole.log(products[1].name); // ノート'},
+{t:'for...of で1つずつ',b:'<code>for (const 変数 of 配列)</code> と書くと、番号を使わずに要素を順に取り出せます。',c:'for (const p of products) {\n  console.log(p.name + ": " + p.price + "円");\n}'}],
+task:'<code>products</code> の中から、値段が 1000 円以上の商品の名前だけを、1行ずつ順番に表示しましょう。',
+req:[['for...of か for 文を使う',x=>/for\s*\(/.test(x.code)],['1000円以上の名前だけが順番に表示される',x=>x.logs.join(',')==='イヤホン,リュック']],
+hint:'for (const p of products) { if (p.price >= 1000) { console.log(p.name); } }',
+start:'const products = [\n  { name: "ペン", price: 120 },\n  { name: "イヤホン", price: 2980 },\n  { name: "ノート", price: 300 },\n  { name: "リュック", price: 5400 },\n];\n\n',
+ans:'const products = [\n  { name: "ペン", price: 120 },\n  { name: "イヤホン", price: 2980 },\n  { name: "ノート", price: 300 },\n  { name: "リュック", price: 5400 },\n];\n\nfor (const p of products) {\n  if (p.price >= 1000) {\n    console.log(p.name);\n  }\n}'},
+{id:'js2-3',title:'map と filter',
+slides:[
+{t:'配列メソッドで短く書く',b:'for 文で書いていた「全部を変換する」「条件で絞る」は、配列のメソッドを使うと1行で書けます。実務のコードではこちらが主流です。'},
+{t:'map：全部を変換して新しい配列に',c:'const nums = [1, 2, 3];\nconst doubled = nums.map((n) => n * 2);\nconsole.log(doubled); // [2,4,6]',b:'渡した関数の結果を集めた、新しい配列ができます。元の配列は変わりません。'},
+{t:'filter：条件に合うものだけ残す',c:'const nums = [1, 2, 3, 4];\nconst big = nums.filter((n) => n >= 3);\nconsole.log(big); // [3,4]',b:'関数が true を返した要素だけが残ります。アロー関数は1行なら <code>{ }</code> と return を省略できます。'}],
+task:'<code>nums</code> から偶数だけを filter で取り出して表示し、次の行に、偶数をそれぞれ10倍した配列を map で作って表示しましょう。',
+req:[['filter を使う',x=>/\.filter\(/.test(x.code)],['map を使う',x=>/\.map\(/.test(x.code)],['[2,4,6] と [20,40,60] を順に表示',x=>x.logs[0]==='[2,4,6]'&&x.logs[1]==='[20,40,60]']],
+hint:'偶数は n % 2 === 0 です。const evens = nums.filter((n) => n % 2 === 0); のあと、evens.map(...) で10倍します。',
+start:'const nums = [1, 2, 3, 4, 5, 6];\n\n',
+ans:'const nums = [1, 2, 3, 4, 5, 6];\n\nconst evens = nums.filter((n) => n % 2 === 0);\nconsole.log(evens);\nconst tens = evens.map((n) => n * 10);\nconsole.log(tens);'},
+{id:'js2-4',title:'reduce と find',
+slides:[
+{t:'find：最初に見つかった1つ',c:'const users = [{ id: 1, name: "佐藤" }, { id: 2, name: "鈴木" }];\nconst u = users.find((user) => user.id === 2);\nconsole.log(u.name); // 鈴木',b:'条件に合う最初の要素を返します。見つからなければ <code>undefined</code> です。'},
+{t:'reduce：全部をまとめて1つの値に',c:'const nums = [10, 20, 30];\nconst sum = nums.reduce((total, n) => total + n, 0);\nconsole.log(sum); // 60',b:'<code>total</code> にこれまでの結果が入り、要素ごとに更新されます。最後の <code>0</code> は total の初期値です。合計や集計によく使います。'}],
+task:'カートの合計金額（price × count の合計）を reduce で求めて「合計: 4120円」と表示し、次に find で name が「ノート」の商品を探して、その count を表示しましょう。',
+req:[['reduce を使う',x=>/\.reduce\(/.test(x.code)],['「合計: 4120円」と表示',x=>x.logs[0]==='合計: 4120円'],['find で探したノートの count（3）を表示',x=>/\.find\(/.test(x.code)&&x.logs[1]==='3']],
+hint:'cart.reduce((total, item) => total + item.price * item.count, 0) で合計が出ます。cart.find((item) => item.name === "ノート") でノートが見つかります。',
+start:'const cart = [\n  { name: "ペン", price: 120, count: 2 },\n  { name: "ノート", price: 300, count: 3 },\n  { name: "イヤホン", price: 2980, count: 1 },\n];\n\n',
+ans:'const cart = [\n  { name: "ペン", price: 120, count: 2 },\n  { name: "ノート", price: 300, count: 3 },\n  { name: "イヤホン", price: 2980, count: 1 },\n];\n\nconst total = cart.reduce((sum, item) => sum + item.price * item.count, 0);\nconsole.log("合計: " + total + "円");\nconst note = cart.find((item) => item.name === "ノート");\nconsole.log(note.count);'},
+{id:'js2-5',title:'エラー処理 try / catch',
+slides:[
+{t:'エラーで止まらないように',b:'プログラムは、想定外のことが起きると「エラー」を出して止まります。<code>try</code> の中で起きたエラーは <code>catch</code> で受け止めて、代わりの処理ができます。',c:'try {\n  const data = JSON.parse("こわれたデータ");\n} catch (e) {\n  console.log("読み込めませんでした: " + e.message);\n}'},
+{t:'自分でエラーを出す throw',b:'おかしな値が渡されたときは、<code>throw new Error("説明")</code> で自分からエラーを出せます。呼び出した側が catch で受け止めます。',c:'function checkAge(age) {\n  if (age < 0) {\n    throw new Error("年齢がマイナスです");\n  }\n  return age;\n}'},
+{t:'finally は必ず実行',b:'成功しても失敗しても最後に必ず実行したい処理（読み込み中の表示を消す等）は <code>finally</code> に書きます。'}],
+task:'関数 <code>divide(a, b)</code> を完成させましょう。b が 0 のときは「0では割れません」というエラーを throw します。そのうえで <code>divide(10, 0)</code> を try / catch で呼び、「エラー: 0では割れません」と表示しましょう。',
+probe:'return typeof divide==="function"?divide:null',
+req:[['divide(6, 2) が 3 を返す',x=>x.ret(6,2)===3],['divide(1, 0) が「0では割れません」を throw する',x=>{try{x.ret(1,0);return false}catch(e){return e.message==='0では割れません'}}],['catch して「エラー: 0では割れません」と表示',x=>/catch/.test(x.code)&&x.logs.includes('エラー: 0では割れません')]],
+hint:'divide の中で if (b === 0) { throw new Error("0では割れません"); } と書きます。catch (e) の中で console.log("エラー: " + e.message);',
+start:'function divide(a, b) {\n  // b が 0 ならエラーを出す\n\n  return a / b;\n}\n\n// try / catch で divide(10, 0) を呼びましょう\n',
+ans:'function divide(a, b) {\n  if (b === 0) {\n    throw new Error("0では割れません");\n  }\n  return a / b;\n}\n\ntry {\n  divide(10, 0);\n} catch (e) {\n  console.log("エラー: " + e.message);\n}'},
+{id:'js2-6',title:'非同期処理と async / await',
+slides:[
+{t:'待ち時間のある処理',b:'サーバーからのデータ取得のように、結果が返るまで時間がかかる処理を「非同期処理」と呼びます。JavaScript は待っている間も止まらずに次へ進みます。',c:'console.log("1");\nsetTimeout(() => {\n  console.log("2（1秒後）");\n}, 1000);\nconsole.log("3");\n// 表示順は 1 → 3 → 2'},
+{t:'Promise は「あとで届く結果」',b:'非同期処理の多くは Promise（約束）を返します。次の <code>wait</code> は「ms ミリ秒後に完了する Promise」を作る関数です。',c:'const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));'},
+{t:'await で「終わるまで待つ」',b:'<code>async</code> をつけた関数の中では、<code>await</code> で Promise の完了を待ってから次の行へ進めます。上から順に読める、分かりやすいコードになります。',c:'async function main() {\n  console.log("スタート");\n  await wait(1000);\n  console.log("1秒たちました");\n}\nmain();'}],
+task:'async 関数 <code>main</code> を作り、「読み込み中...」と表示 → <code>wait(1000)</code> で1秒待つ → 「読み込み完了！」と表示、の順に動かしましょう。最後に <code>main()</code> を呼びます。',
+req:[['async と await を使う',x=>/async/.test(x.code)&&/await\s+wait\(/.test(x.code)],['「読み込み中...」→「読み込み完了！」の順に表示',x=>x.logs.join('|')==='読み込み中...|読み込み完了！']],
+hint:'スライド3のコードを、表示する文字だけ変えれば完成です。',
+start:'const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));\n\n',
+ans:'const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));\n\nasync function main() {\n  console.log("読み込み中...");\n  await wait(1000);\n  console.log("読み込み完了！");\n}\nmain();'},
+{id:'js2-7',title:'fetch でデータを取得する',
+slides:[
+{t:'fetch は「サーバーにお願いする」関数',b:'<code>fetch(URL)</code> でサーバーにデータを頼み、返事（Response）を Promise で受け取ります。天気、ニュース、ユーザー情報など、多くのアプリがこの仕組みで動いています。'},
+{t:'2回 await するのが基本形',b:'1回目の await で返事が届くのを待ち、2回目の <code>res.json()</code> で中身を JavaScript のデータに変換します。',c:'async function load() {\n  const res = await fetch("https://api.example.com/users/1");\n  const user = await res.json();\n  console.log(user.name);\n}\nload();'},
+{t:'このサイトの練習用サーバー',b:'この練習では、本物のネットワークの代わりに練習用の疑似サーバーが答えます（約0.3秒かかります）。書き方は本物の fetch とまったく同じです。<br>・<code>https://api.example.com/users</code> … ユーザーの配列<br>・<code>https://api.example.com/users/1</code> … ユーザー1人'}],
+task:'<code>https://api.example.com/users</code> からユーザーの配列を取得し、全員の <code>name</code> を1行ずつ表示しましょう。',
+req:[['await fetch を使う',x=>/await\s+fetch\(/.test(x.code)],['res.json() で中身を取り出す',x=>/\.json\(\)/.test(x.code)],['全員の名前が順番に表示される',x=>x.logs.join(',')==='佐藤,鈴木,高橋']],
+hint:'const users = await res.json(); のあと、users.forEach((u) => console.log(u.name)); と書きます。',
+start:'async function loadUsers() {\n  // ここで fetch しましょう\n\n}\nloadUsers();\n',
+ans:'async function loadUsers() {\n  const res = await fetch("https://api.example.com/users");\n  const users = await res.json();\n  users.forEach((u) => console.log(u.name));\n}\nloadUsers();'},
+{id:'js2-8',title:'fetch の失敗に備える',
+slides:[
+{t:'通信は失敗するもの',b:'URL の間違い、サーバーの不調、電波切れ。実際のアプリでは通信の失敗は日常です。失敗したときにユーザーへ何を見せるかまで書いて、はじめて完成です。'},
+{t:'res.ok と status',b:'fetch は「ページが見つからない（404）」でもエラーにはなりません。<code>res.ok</code> が false かどうかを自分で確かめ、<code>res.status</code> で番号を見ます。',c:'const res = await fetch(url);\nif (!res.ok) {\n  throw new Error("取得に失敗しました: " + res.status);\n}'},
+{t:'try / catch と組み合わせる',c:'async function load() {\n  try {\n    const res = await fetch(url);\n    if (!res.ok) throw new Error("取得に失敗しました: " + res.status);\n    const data = await res.json();\n    console.log(data);\n  } catch (e) {\n    console.log(e.message);\n  }\n}',b:'await の前後で起きたエラーも、普通の try / catch で受け止められます。'}],
+task:'存在しない <code>https://api.example.com/posts</code> を取得しようとして、<code>res.ok</code> が false ならエラーを throw し、catch で「取得に失敗しました: 404」と表示しましょう。',
+req:[['res.ok を確かめる',x=>/\.ok/.test(x.code)],['try / catch を使う',x=>/try\s*\{/.test(x.code)&&/catch/.test(x.code)],['「取得に失敗しました: 404」と表示',x=>x.logs.includes('取得に失敗しました: 404')]],
+hint:'スライド3のコードの url を "https://api.example.com/posts" にして、最後に load(); を呼びます。',
+start:'async function loadPosts() {\n  // try / catch で囲みましょう\n  const res = await fetch("https://api.example.com/posts");\n\n}\nloadPosts();\n',
+ans:'async function loadPosts() {\n  try {\n    const res = await fetch("https://api.example.com/posts");\n    if (!res.ok) {\n      throw new Error("取得に失敗しました: " + res.status);\n    }\n    const posts = await res.json();\n    console.log(posts);\n  } catch (e) {\n    console.log(e.message);\n  }\n}\nloadPosts();'}]},
+{id:'dom',name:'JavaScript × DOM',short:'DOM',color:'#2f5d9e',lang:'dom',file:'script.js',desc:'JavaScript で Webページを動かします。要素の書き換え、クリック、入力の受け取り、リストの生成まで。',lessons:[
+{id:'dom-1',title:'要素を取得して書き換える',
+html:'<h1 id="title">タイトル</h1>\n<p id="msg">ここが変わります</p>',
+slides:[
+{t:'DOMってなに？',b:'ブラウザは読み込んだ HTML を、JavaScript から操作できる「DOM」という形で持っています。これを使うと、ページの文字や見た目を後から変えられます。'},
+{t:'querySelector で取得',b:'CSS と同じセレクタで要素を探します。id なら <code>#</code>、class なら <code>.</code> をつけます。',c:'const title = document.querySelector("#title");\nconsole.log(title.textContent); // タイトル'},
+{t:'textContent と style で書き換え',c:'title.textContent = "新しいタイトル";\ntitle.style.color = "tomato";',b:'<code>textContent</code> に代入すると文字が、<code>style.プロパティ名</code> に代入すると見た目が変わります。'}],
+task:'<code>#msg</code> の文字を「JavaScriptで書き換えました」に変え、文字色を blue にしましょう。',
+req:[['#msg の文字が「JavaScriptで書き換えました」',x=>x.doc.querySelector('#msg').textContent==='JavaScriptで書き換えました'],['#msg の文字色が blue',x=>x.win.getComputedStyle(x.doc.querySelector('#msg')).color==='rgb(0, 0, 255)']],
+hint:'const msg = document.querySelector("#msg"); で取得し、msg.textContent = ...; msg.style.color = "blue"; と書きます。',
+start:'// #msg を取得して書き換えましょう\n',
+ans:'const msg = document.querySelector("#msg");\nmsg.textContent = "JavaScriptで書き換えました";\nmsg.style.color = "blue";'},
+{id:'dom-2',title:'クリックで動かす',
+html:'<p>カウント: <span id="count">0</span></p>\n<button id="btn">+1</button>',
+slides:[
+{t:'イベントとは',b:'クリックやキー入力など、ユーザーの操作を「イベント」と呼びます。<code>addEventListener</code> で「これが起きたら、この処理をして」と登録します。',c:'const btn = document.querySelector("#btn");\nbtn.addEventListener("click", () => {\n  console.log("押されました");\n});'},
+{t:'押すたびに中身が動く',b:'<code>() =&gt; { }</code> はアロー関数です。クリックされるたびに <code>{ }</code> の中が実行されます。外で <code>let</code> で作った変数を書き換えれば、押した回数を覚えておけます。'}],
+task:'ボタンを押すたびに <code>#count</code> の数字が 1 ずつ増えるようにしましょう。「実行」したあと、プレビューのボタンを押して試せます。',
+req:[['click イベントを登録する',x=>/addEventListener\(\s*["'`]click/.test(x.code)],['3回押すと 3 になる',x=>{const b=x.doc.querySelector('#btn');for(let i=0;i<3;i++)b.click();return x.doc.querySelector('#count').textContent.trim()==='3'}]],
+hint:'クリックの処理の中で count = count + 1; として、countEl.textContent = count; で表示を更新します。',
+start:'const btn = document.querySelector("#btn");\nconst countEl = document.querySelector("#count");\nlet count = 0;\n\n// ここにクリックの処理を書きましょう\n',
+ans:'const btn = document.querySelector("#btn");\nconst countEl = document.querySelector("#count");\nlet count = 0;\n\nbtn.addEventListener("click", () => {\n  count = count + 1;\n  countEl.textContent = count;\n});'},
+{id:'dom-3',title:'入力を受け取る',
+html:'<input id="name" placeholder="名前を入力">\n<button id="hello">あいさつ</button>\n<p id="out"></p>',
+slides:[
+{t:'value で入力を読む',b:'<code>input</code> 要素の <code>value</code> に、入力された文字が入っています。ボタンが押されたタイミングで読み取るのがポイントです。',c:'const input = document.querySelector("#name");\nconsole.log(input.value);'},
+{t:'空欄のときは？',b:'何も入力されていないと value は空の文字列 <code>""</code> です。if で確かめておくと、親切なアプリになります。',c:'if (input.value === "") {\n  out.textContent = "名前を入れてください";\n}'}],
+task:'ボタンを押したら、<code>#out</code> に「〇〇さん、こんにちは！」と表示しましょう。入力が空なら「名前を入れてください」と表示します。',
+req:[['入力した名前であいさつする',x=>{x.doc.querySelector('#name').value='さくら';x.doc.querySelector('#hello').click();return x.doc.querySelector('#out').textContent==='さくらさん、こんにちは！'}],['空欄なら「名前を入れてください」',x=>{x.doc.querySelector('#name').value='';x.doc.querySelector('#hello').click();return x.doc.querySelector('#out').textContent==='名前を入れてください'}]],
+hint:'click の処理の中で if (input.value === "") { ... } else { out.textContent = input.value + "さん、こんにちは！"; } と書きます。「！」は全角です。',
+start:'const input = document.querySelector("#name");\nconst btn = document.querySelector("#hello");\nconst out = document.querySelector("#out");\n\n',
+ans:'const input = document.querySelector("#name");\nconst btn = document.querySelector("#hello");\nconst out = document.querySelector("#out");\n\nbtn.addEventListener("click", () => {\n  if (input.value === "") {\n    out.textContent = "名前を入れてください";\n  } else {\n    out.textContent = input.value + "さん、こんにちは！";\n  }\n});'},
+{id:'dom-4',title:'配列からリストを作る',
+html:'<h2>やることリスト</h2>\n<ul id="list"></ul>',
+slides:[
+{t:'要素を作って追加する',b:'<code>createElement</code> で新しい要素を作り、<code>appendChild</code> でページの中に追加します。',c:'const li = document.createElement("li");\nli.textContent = "牛乳を買う";\ndocument.querySelector("#list").appendChild(li);'},
+{t:'forEach で1つずつ',b:'<code>forEach</code> は配列の要素を1つずつ取り出して処理します。for 文を短く書ける、よく使う書き方です。',c:'const todos = ["洗濯", "買い物"];\ntodos.forEach((todo) => {\n  console.log(todo);\n});'}],
+task:'配列 <code>todos</code> の中身を、<code>#list</code> の中に li として全部表示しましょう。',
+req:[['li が3つ追加されている',x=>x.doc.querySelectorAll('#list li').length===3],['配列と同じ順番・同じ文字',x=>[...x.doc.querySelectorAll('#list li')].map(e=>e.textContent).join('|')==='企業研究|ES を書く|面接の練習']],
+hint:'todos.forEach((todo) => { ... }); の中で、スライド1の3行を書きます。"牛乳を買う" の代わりに todo を入れます。',
+start:'const todos = ["企業研究", "ES を書く", "面接の練習"];\nconst list = document.querySelector("#list");\n\n',
+ans:'const todos = ["企業研究", "ES を書く", "面接の練習"];\nconst list = document.querySelector("#list");\n\ntodos.forEach((todo) => {\n  const li = document.createElement("li");\n  li.textContent = todo;\n  list.appendChild(li);\n});'}]},
+{id:'app',name:'総合課題：ToDoアプリを作る',short:'APP',color:'#d9822b',lang:'dom',file:'app.js',desc:'ここまでの知識を全部使って、ひとつのアプリを5回に分けて完成させます。前の回の答えから続けて書いていきます。',lessons:[
+{id:'app-1',title:'ToDo①　入力して追加する',
+html:APP_HTML,
+slides:[
+{t:'これから作るもの',b:'やることを入力して追加し、終わったら線を引き、いらなければ削除でき、ページを開き直しても消えない ToDo アプリです。就活のポートフォリオの最初の1作にもなる題材です。5回に分けて、少しずつ機能を足していきます。'},
+{t:'作り方の考え方',b:'アプリを作るときは「ユーザーが何をしたら（イベント）」「何が起きるか（処理）」に分けて考えます。今回は「追加ボタンを押したら → 入力欄の文字で li を作って、リストに足す」です。'},
+{t:'空の入力は追加しない',b:'<code>trim()</code> は前後の空白を取り除くメソッドです。空白だけの入力も、空として扱えます。関数の途中で <code>return</code> すると、そこで処理を終えられます。',c:'const text = input.value.trim();\nif (text === "") return;'}],
+task:'追加ボタンを押したら、入力した文字を li として <code>#list</code> に追加し、入力欄を空に戻しましょう。空の入力は追加しません。',
+req:[['入力した文字が li として追加される',x=>{const d=x.doc;d.querySelector('#todo').value='企業研究';d.querySelector('#add').click();const li=d.querySelectorAll('#list li');return li.length===1&&li[0].textContent.includes('企業研究')}],['追加後に入力欄が空になる',x=>x.doc.querySelector('#todo').value===''],['空の入力は追加しない',x=>{const d=x.doc;d.querySelector('#todo').value='  ';d.querySelector('#add').click();return d.querySelectorAll('#list li').length===1}]],
+hint:'DOM の章の「配列からリストを作る」と「入力を受け取る」の組み合わせです。click の中で createElement("li") → textContent → appendChild → input.value = "" の順に書きます。',
+start:'const input = document.querySelector("#todo");\nconst addBtn = document.querySelector("#add");\nconst list = document.querySelector("#list");\n\n// 追加ボタンの処理を書きましょう\n',
+ans:'const input = document.querySelector("#todo");\nconst addBtn = document.querySelector("#add");\nconst list = document.querySelector("#list");\n\naddBtn.addEventListener("click", () => {\n  const text = input.value.trim();\n  if (text === "") return;\n  const li = document.createElement("li");\n  li.textContent = text;\n  list.appendChild(li);\n  input.value = "";\n});'},
+{id:'app-2',title:'ToDo②　完了と削除',
+html:APP_HTML,
+slides:[
+{t:'li の中に部品を入れる',b:'文字（span）と削除ボタン（button）を作り、li の中に入れてからリストへ追加します。',c:'const span = document.createElement("span");\nspan.textContent = text;\nconst del = document.createElement("button");\ndel.textContent = "削除";\nli.appendChild(span);\nli.appendChild(del);'},
+{t:'classList.toggle で切り替え',b:'<code>classList.toggle("done")</code> は、done クラスが無ければ付け、あれば外します。このページの CSS では <code>.done</code> の li に取り消し線が出るようにしてあります。',c:'span.addEventListener("click", () => {\n  li.classList.toggle("done");\n});'},
+{t:'remove で削除',c:'del.addEventListener("click", () => {\n  li.remove();\n});',b:'要素の <code>remove()</code> を呼ぶと、ページからその要素が消えます。'}],
+task:'追加する li の中に、文字の span と「削除」ボタンを入れましょう。span をクリックすると li に <code>done</code> クラスが付いたり外れたりし、削除ボタンでその li が消えるようにします。',
+req:[['li の中に span と削除ボタンがある',x=>{const d=x.doc;for(const t of ['A','B']){d.querySelector('#todo').value=t;d.querySelector('#add').click()}const li=d.querySelectorAll('#list li');return li.length===2&&li[0].querySelector('span').textContent==='A'&&!!li[0].querySelector('button')}],['span のクリックで done が付く・外れる',x=>{const li=x.doc.querySelector('#list li');li.querySelector('span').click();const a=li.classList.contains('done');li.querySelector('span').click();return a&&!li.classList.contains('done')}],['削除ボタンでその項目だけ消える',x=>{const d=x.doc;d.querySelectorAll('#list li')[1].querySelector('button').click();const li=d.querySelectorAll('#list li');return li.length===1&&li[0].querySelector('span').textContent==='A'}]],
+hint:'li.textContent = text; の代わりに、スライド1の span と button を作るコードを入れ、スライド2・3のイベントを登録します。',
+start:'',
+ans:'const input = document.querySelector("#todo");\nconst addBtn = document.querySelector("#add");\nconst list = document.querySelector("#list");\n\naddBtn.addEventListener("click", () => {\n  const text = input.value.trim();\n  if (text === "") return;\n  const li = document.createElement("li");\n\n  const span = document.createElement("span");\n  span.textContent = text;\n  span.addEventListener("click", () => {\n    li.classList.toggle("done");\n  });\n\n  const del = document.createElement("button");\n  del.textContent = "削除";\n  del.addEventListener("click", () => {\n    li.remove();\n  });\n\n  li.appendChild(span);\n  li.appendChild(del);\n  list.appendChild(li);\n  input.value = "";\n});'},
+{id:'app-3',title:'ToDo③　配列でデータを管理する',
+html:APP_HTML,
+slides:[
+{t:'画面とデータを分ける',b:'いまはデータが画面（li）の中にしかありません。これでは保存や集計がしにくいので、データは配列 <code>todos</code> に持ち、画面はそこから毎回作り直す形に書き換えます。React など多くのフレームワークも、この考え方でできています。',c:'let todos = [\n  { text: "企業研究", done: false },\n  { text: "ESを書く", done: true },\n];'},
+{t:'render() で画面を作り直す',b:'<code>list.innerHTML = ""</code> で一度空にしてから、todos を forEach で回して li を作ります。データを変えたら、必ず render() を呼びます。',c:'function render() {\n  list.innerHTML = "";\n  todos.forEach((todo, i) => {\n    // todo から li を作って list に追加\n  });\n}'},
+{t:'操作はデータに対して行う',b:'追加は <code>todos.push()</code>、完了の切り替えは <code>todos[i].done = !todos[i].done</code>、削除は <code>todos.splice(i, 1)</code>（i 番目から1つ取り除く）。そのあと render() を呼べば、画面が追いつきます。'}],
+task:'ToDo を配列 <code>todos</code>（<code>{ text, done }</code> の配列）で管理し、<code>render()</code> 関数で画面を作り直す形に書き換えましょう。完了なら li に done クラスを付けます。',
+probe:'return typeof todos!=="undefined"?()=>todos:null',
+req:[['追加すると todos に { text, done: false } が入る',x=>{const d=x.doc;for(const t of ['A','B']){d.querySelector('#todo').value=t;d.querySelector('#add').click()}const a=x.ret();return a.length===2&&a[0].text==='A'&&a[0].done===false&&d.querySelectorAll('#list li').length===2}],['span のクリックで todos の done が切り替わり、画面にも出る',x=>{const d=x.doc;d.querySelector('#list li span').click();return x.ret()[0].done===true&&d.querySelector('#list li').classList.contains('done')}],['削除すると todos からも消える',x=>{const d=x.doc;d.querySelectorAll('#list li')[1].querySelector('button').click();return x.ret().length===1&&d.querySelectorAll('#list li').length===1}]],
+hint:'render の forEach の中身は、前回の「li・span・削除ボタンを作る」コードとほぼ同じです。違いは、イベントの中で li を直接いじらず、todos を変えてから render() を呼ぶことです。',
+start:'const input = document.querySelector("#todo");\nconst addBtn = document.querySelector("#add");\nconst list = document.querySelector("#list");\n\nlet todos = [];\n\nfunction render() {\n  list.innerHTML = "";\n  todos.forEach((todo, i) => {\n    // ここで li を作りましょう（done なら classList.add("done")）\n\n  });\n}\n\naddBtn.addEventListener("click", () => {\n  const text = input.value.trim();\n  if (text === "") return;\n  // todos に追加して render() を呼びましょう\n\n  input.value = "";\n});\n',
+ans:'const input = document.querySelector("#todo");\nconst addBtn = document.querySelector("#add");\nconst list = document.querySelector("#list");\n\nlet todos = [];\n\nfunction render() {\n  list.innerHTML = "";\n  todos.forEach((todo, i) => {\n    const li = document.createElement("li");\n    if (todo.done) li.classList.add("done");\n\n    const span = document.createElement("span");\n    span.textContent = todo.text;\n    span.addEventListener("click", () => {\n      todos[i].done = !todos[i].done;\n      render();\n    });\n\n    const del = document.createElement("button");\n    del.textContent = "削除";\n    del.addEventListener("click", () => {\n      todos.splice(i, 1);\n      render();\n    });\n\n    li.appendChild(span);\n    li.appendChild(del);\n    list.appendChild(li);\n  });\n}\n\naddBtn.addEventListener("click", () => {\n  const text = input.value.trim();\n  if (text === "") return;\n  todos.push({ text: text, done: false });\n  input.value = "";\n  render();\n});'},
+{id:'app-4',title:'ToDo④　保存して消えないようにする',
+html:APP_HTML,
+slides:[
+{t:'localStorage はブラウザの保存箱',b:'<code>localStorage</code> を使うと、ページを閉じても消えないデータをブラウザに保存できます。保存できるのは文字列だけです。',c:'localStorage.setItem("key", "値");\nconst v = localStorage.getItem("key"); // 無ければ null'},
+{t:'配列は JSON にして保存',b:'<code>JSON.stringify</code> で配列やオブジェクトを文字列に、<code>JSON.parse</code> で元に戻します。まだ何も保存されていないときは null になるので、<code>|| []</code> で空の配列にします。',c:'localStorage.setItem("todos", JSON.stringify(todos));\n\nlet todos = JSON.parse(localStorage.getItem("todos")) || [];'},
+{t:'render のたびに保存',b:'データが変わると必ず render() が呼ばれる作りにしたので、render の最初で保存すれば、保存のし忘れが起きません。最後に一度 render() を呼んで、保存されていた分を表示します。<br>（この練習では、本物の代わりに練習用の保存箱を使います。「実行」をもう一度押すとページを開き直したのと同じになります）'}],
+task:'todos を localStorage（キーは <code>"todos"</code>）に保存し、ページを開き直したときに読み込んで表示するようにしましょう。',
+req:[['setItem と JSON.stringify で保存する',x=>/setItem\(/.test(x.code)&&/JSON\.stringify/.test(x.code)],['開き直しても ToDo が残っている',async x=>{const d=x.doc;d.querySelector('#todo').value='面接の練習';d.querySelector('#add').click();const y=await x.rerun();const li=y.doc.querySelectorAll('#list li');return li.length===1&&li[0].textContent.includes('面接の練習')}],['完了の状態も残っている',async x=>{const y=await x.rerun();y.doc.querySelector('#list li span').click();const z=await x.rerun();return z.doc.querySelector('#list li').classList.contains('done')}]],
+hint:'let todos = []; を JSON.parse(localStorage.getItem("todos")) || [] に変え、render() の1行目に localStorage.setItem("todos", JSON.stringify(todos)); を入れ、ファイルの最後に render(); を足します。',
+start:'',
+ans:'const input = document.querySelector("#todo");\nconst addBtn = document.querySelector("#add");\nconst list = document.querySelector("#list");\n\nlet todos = JSON.parse(localStorage.getItem("todos")) || [];\n\nfunction render() {\n  localStorage.setItem("todos", JSON.stringify(todos));\n  list.innerHTML = "";\n  todos.forEach((todo, i) => {\n    const li = document.createElement("li");\n    if (todo.done) li.classList.add("done");\n\n    const span = document.createElement("span");\n    span.textContent = todo.text;\n    span.addEventListener("click", () => {\n      todos[i].done = !todos[i].done;\n      render();\n    });\n\n    const del = document.createElement("button");\n    del.textContent = "削除";\n    del.addEventListener("click", () => {\n      todos.splice(i, 1);\n      render();\n    });\n\n    li.appendChild(span);\n    li.appendChild(del);\n    list.appendChild(li);\n  });\n}\n\naddBtn.addEventListener("click", () => {\n  const text = input.value.trim();\n  if (text === "") return;\n  todos.push({ text: text, done: false });\n  input.value = "";\n  render();\n});\n\nrender();'},
+{id:'app-5',title:'ToDo⑤　使いやすく仕上げる',
+html:APP_HTML.replace('<ul id="list"></ul>','<p id="left"></p>\n<ul id="list"></ul>'),
+slides:[
+{t:'Enter キーでも追加したい',b:'キー入力は <code>keydown</code> イベントで受け取り、<code>e.key</code> で押されたキーが分かります。追加の処理は関数 <code>addTodo()</code> にまとめて、ボタンと Enter の両方から呼びます。',c:'input.addEventListener("keydown", (e) => {\n  if (e.key === "Enter" && !e.isComposing) {\n    addTodo();\n  }\n});'},
+{t:'日本語入力の落とし穴',b:'日本語の変換を確定する Enter でも keydown が起きます。<code>e.isComposing</code> が true のときは変換中なので無視します。日本語のアプリでは、ここを忘れると「変換しただけで追加される」バグになります。'},
+{t:'残りの件数を出す',b:'filter で未完了だけを数えれば、残りの件数が出せます。render の中で毎回書き換えましょう。',c:'const rest = todos.filter((t) => !t.done).length;\nleft.textContent = "残り " + rest + " 件";'},
+{t:'完成したら、次は公開',b:'できあがったら、自分のパソコンで HTML ファイルにまとめ、GitHub Pages などで公開してみましょう。「何を考えてどう作ったか」を README に書いておくと、就活で話せる材料になります。'}],
+task:'入力欄で Enter を押しても追加できるようにし（変換中の Enter は無視）、<code>#left</code> に「残り N 件」と未完了の数を表示しましょう。',
+req:[['Enter キーで追加できる',x=>{const d=x.doc;for(const t of ['A','B']){const i=d.querySelector('#todo');i.value=t;i.dispatchEvent(new x.win.KeyboardEvent('keydown',{key:'Enter',bubbles:true}))}return d.querySelectorAll('#list li').length===2}],['変換中の Enter では追加しない',x=>{const d=x.doc,i=d.querySelector('#todo');i.value='C';i.dispatchEvent(new x.win.KeyboardEvent('keydown',{key:'Enter',isComposing:true,bubbles:true}));i.value='';return d.querySelectorAll('#list li').length===2}],['「残り 2 件」→ 1つ完了で「残り 1 件」',x=>{const d=x.doc;const a=d.querySelector('#left').textContent.trim()==='残り 2 件';d.querySelector('#list li span').click();return a&&d.querySelector('#left').textContent.trim()==='残り 1 件'}]],
+hint:'addBtn の click の中身を function addTodo() { ... } に移し、addBtn.addEventListener("click", addTodo); とします。const left = document.querySelector("#left"); も忘れずに。',
+start:'',
+ans:'const input = document.querySelector("#todo");\nconst addBtn = document.querySelector("#add");\nconst list = document.querySelector("#list");\nconst left = document.querySelector("#left");\n\nlet todos = JSON.parse(localStorage.getItem("todos")) || [];\n\nfunction render() {\n  localStorage.setItem("todos", JSON.stringify(todos));\n  list.innerHTML = "";\n  todos.forEach((todo, i) => {\n    const li = document.createElement("li");\n    if (todo.done) li.classList.add("done");\n\n    const span = document.createElement("span");\n    span.textContent = todo.text;\n    span.addEventListener("click", () => {\n      todos[i].done = !todos[i].done;\n      render();\n    });\n\n    const del = document.createElement("button");\n    del.textContent = "削除";\n    del.addEventListener("click", () => {\n      todos.splice(i, 1);\n      render();\n    });\n\n    li.appendChild(span);\n    li.appendChild(del);\n    list.appendChild(li);\n  });\n  const rest = todos.filter((t) => !t.done).length;\n  left.textContent = "残り " + rest + " 件";\n}\n\nfunction addTodo() {\n  const text = input.value.trim();\n  if (text === "") return;\n  todos.push({ text: text, done: false });\n  input.value = "";\n  render();\n}\n\naddBtn.addEventListener("click", addTodo);\ninput.addEventListener("keydown", (e) => {\n  if (e.key === "Enter" && !e.isComposing) {\n    addTodo();\n  }\n});\n\nrender();'}]},
+{id:'html',name:'HTML & CSS 入門',short:'HTML',color:'#8a6a12',lang:'html',file:'index.html',desc:'DOM の章で触る「ページの骨組み」と「見た目」の基本です。先にざっと見ておくと DOM が分かりやすくなります。',lessons:[
+{id:'html-1',title:'見出しと段落を書く',
+slides:[
+{t:'HTMLってなに？',b:'Webページの骨組みを書くための言葉が HTML です。文字を<b>タグ</b>ではさむと、「これは見出し」「これは段落」とブラウザに伝えられます。'},
+{t:'見出しは h1、段落は p',b:'開始タグ <code>&lt;h1&gt;</code> と終了タグ <code>&lt;/h1&gt;</code> で文字をはさみます。終了タグには <code>/</code> がつきます。',c:'<h1>私のページ</h1>\n<p>ここに文章を書きます。</p>'},
+{t:'見出しには大きさがある',b:'h1 が一番大きく、h2、h3…と小さくなります。ページで一番大事な見出しに h1 を使います。',c:'<h1>大見出し</h1>\n<h2>中見出し</h2>\n<h3>小見出し</h3>'}],
+task:'「はじめてのページ」という h1 見出しと、自己紹介の段落を1つ書きましょう。',
+req:[['h1 の文字が「はじめてのページ」',x=>x.doc.querySelector('h1').textContent.trim()==='はじめてのページ'],['p で段落を1つ以上書く',x=>x.doc.querySelector('p').textContent.trim().length>0]],
+hint:'1行目に h1、2行目に p を書きます。',
+start:'<!-- ここにHTMLを書きましょう -->\n',
+ans:'<h1>はじめてのページ</h1>\n<p>こんにちは。プログラミングを勉強中です。</p>'},
+{id:'html-2',title:'リストとリンク',
+slides:[
+{t:'箇条書きは ul と li',b:'<code>ul</code> の中に <code>li</code> を並べます。タグの中にタグを入れることを「入れ子」と呼びます。',c:'<ul>\n  <li>りんご</li>\n  <li>みかん</li>\n</ul>'},
+{t:'リンクは a タグ',b:'<code>href</code> 属性に移動先の URL を書きます。属性は開始タグの中に <code>名前="値"</code> の形で書きます。',c:'<a href="https://developer.mozilla.org/ja/">MDNで調べる</a>'}],
+task:'好きな食べ物を3つ、ul と li で箇条書きにしましょう。さらに、href のあるリンクを1つ置きましょう。',
+req:[['ul の中に li が3つ以上',x=>x.doc.querySelectorAll('ul li').length>=3],['href のある a タグが1つ以上',x=>!!x.doc.querySelector('a[href]')?.getAttribute('href').trim()]],
+hint:'ul の開始タグと終了タグの間に li を3行書きます。',
+start:'<h2>好きな食べ物</h2>\n',
+ans:'<h2>好きな食べ物</h2>\n<ul>\n  <li>カレー</li>\n  <li>ラーメン</li>\n  <li>いちご</li>\n</ul>\n<a href="https://developer.mozilla.org/ja/">MDNで調べる</a>'},
+{id:'html-3',title:'CSSで色と大きさを変える',
+slides:[
+{t:'CSSは見た目の担当',b:'HTML が骨組みなら、CSS は色や大きさなどの見た目を決めます。<code>&lt;style&gt;</code> タグの中に書けます。',c:'<style>\n  h1 {\n    color: blue;\n  }\n</style>\n<h1>青い見出し</h1>'},
+{t:'書き方のきまり',b:'「どこに」（セレクタ）<code>{ 「なにを」: 「どうする」; }</code> の順に書きます。最後のセミコロンを忘れずに。',c:'p {\n  color: gray;\n  font-size: 20px;\n}'}],
+task:'h1 の文字色を red に、p の文字の大きさ（font-size）を 20px にしましょう。',
+req:[['h1 の color が red',x=>x.win.getComputedStyle(x.doc.querySelector('h1')).color==='rgb(255, 0, 0)'],['p の font-size が 20px',x=>x.win.getComputedStyle(x.doc.querySelector('p')).fontSize==='20px']],
+hint:'style の中に h1 { color: red; } と p { font-size: 20px; } を書きます。',
+start:'<style>\n  /* ここにCSSを書きましょう */\n\n</style>\n<h1>赤い見出し</h1>\n<p>この文字を大きくします。</p>',
+ans:'<style>\n  h1 {\n    color: red;\n  }\n  p {\n    font-size: 20px;\n  }\n</style>\n<h1>赤い見出し</h1>\n<p>この文字を大きくします。</p>'},
+{id:'html-4',title:'クラスで箱をデザインする',
+slides:[
+{t:'class で名前をつける',b:'class をつけると、特定の要素だけに CSS を当てられます。CSS 側ではクラス名の前に <code>.</code> をつけます。',c:'<style>\n  .card { background-color: lightyellow; }\n</style>\n<div class="card">カード</div>'},
+{t:'余白は padding と margin',b:'<code>padding</code> は箱の内側の余白、<code>margin</code> は外側の余白です。<code>border</code> で枠線も引けます。',c:'.card {\n  padding: 20px;\n  margin: 10px;\n  border: 2px solid black;\n}'}],
+task:'<code>class="box"</code> の div に、背景色（background-color）と内側の余白 padding: 20px をつけましょう。',
+req:[['背景色が設定されている',x=>{const b=x.win.getComputedStyle(x.doc.querySelector('.box')).backgroundColor;return b!=='rgba(0, 0, 0, 0)'&&b!=='transparent'}],['padding が 20px',x=>{const s=x.win.getComputedStyle(x.doc.querySelector('.box'));return s.paddingTop==='20px'&&s.paddingLeft==='20px'}]],
+hint:'.box { } の中に background-color: lightblue; と padding: 20px; を書きます。',
+start:'<style>\n  .box {\n\n  }\n</style>\n<div class="box">わたしの箱</div>',
+ans:'<style>\n  .box {\n    background-color: lightblue;\n    padding: 20px;\n  }\n</style>\n<div class="box">わたしの箱</div>'}]}
+];
+
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='tenarai-v1';
+let S={done:{},code:{},st:{},mx:{}};
+try{const v=JSON.parse(localStorage.getItem(KEY)||'{}');S.done=v.done||{};S.code=v.code||{};S.st=v.st||{};S.mx=v.mx||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const all=[];
+C.forEach(c=>c.lessons.forEach((l,i)=>{l.course=c;if(!l.start&&i)l.start=c.lessons[i-1].ans;all.push(l)}));
+const byId=id=>all.find(l=>l.id===id);
+const ST=(()=>{const R=id=>byId(id).req,A=id=>byId(id).ans,B=id=>byId(id).start;
+const A1=A('app-1'),A3=A('app-3'),A4=A('app-4');
+const sp1=A1.replace('  li.textContent = text;\n','  const span = document.createElement("span");\n  span.textContent = text;\n  li.appendChild(span);\n');
+const a3s=B('app-3').replace('  // todos に追加して render() を呼びましょう\n\n','  // todos に追加して render() を呼びましょう\n  todos.push({ text: text, done: false });\n  render();\n');
+const a5s=A4.replace('const list = document.querySelector("#list");\n','const list = document.querySelector("#list");\nconst left = document.querySelector("#left");\n');
+return {
+'js-1':[{pick:{t:['console','.','log','(','"Hello, JavaScript"',')',';'],x:['print','write','{','}']},task:'まずは部品を選んで、「Hello, JavaScript」と表示する1行を組み立てましょう。<code>console.log(…)</code> の形です。',hint:'console → . → log → ( → 表示したい文字 → ) → ; の順です。',ans:'// ここにコードを書きましょう\nconsole.log("Hello, JavaScript");\n'},
+ {task:'次の行に、12 × 8 の計算結果を表示しましょう。掛け算は <code>*</code> を使います。計算させたいときは <code>"</code> で囲みません。',hint:'console.log(12 * 8); と書きます。'}],
+'js-2':[{pick:{t:['const','name','=','"たろう"',';'],x:['"name"','==',':'],alt:[['let','name','=','"たろう"',';']]},task:'部品を選んで、変数 <code>name</code> に「たろう」を入れる1行を作りましょう（あとで自分の名前に変えてかまいません）。',hint:'const → name → = → "たろう" → ; の順です。= は「右の値を左の箱に入れる」記号です。',ans:'// 変数 name を作りましょう\nconst name = "たろう";\n'},
+ {task:'name を使って「〇〇さん、こんにちは」と表示しましょう。name を自分の名前に変えてもOKです。'}],
+'js-3':[{pick:{t:['if','(','score','>=','70',')','{'],x:['for','<=','=','}']},task:'「score が 70 以上なら」という if の1行目を、部品で組み立てましょう。中の処理は用意してあります。',hint:'「以上」は >= です。= ひとつだと「代入」になってしまいます。',ans:'const score = 85;\n\n// ここに if 文を書きましょう\nif (score >= 70) {\n  console.log("合格");\n}\n'},
+ {task:'<code>else</code> を足して、それ以外なら「不合格」と表示しましょう。score を 50 に変えて、表示が変わるか確かめてみましょう。',hint:'} のあとに else { console.log("不合格"); } と続けます。'}],
+'js-4':[{pick:{t:['for','(','let i = 1',';','i <= 3',';','i++',')','{'],x:[',','i >= 3','while']},task:'部品を選んで、1〜3 を表示する for 文の1行目を作りましょう。かっこの中は「はじめ ; 続ける条件 ; 変化」の3つを <code>;</code> で区切ります。',hint:'for ( let i = 1 ; i <= 3 ; i++ ) { の順です。区切りはカンマではなくセミコロンです。',ans:'// for 文で 1〜10 を表示しましょう\nfor (let i = 1; i <= 3; i++) {\n  console.log(i);\n}\n'},
+ {task:'いまは 1〜3 が表示されます。条件の 3 を変えて、1〜10 を表示しましょう。',hint:'i <= 3 を i <= 10 に変えます。'}],
+'js-5':[{pick:{t:['scores','.','push','(','100',')',';'],x:['add','[',']']},task:'部品を選んで、配列 scores の最後に 100 を追加する1行を作りましょう。',hint:'配列の最後に足すのは push です。scores.push(100);',ans:B('js-5')+'scores.push(100);\n'},
+ {task:'for 文で scores を順番に取り出し、<code>total</code> に足していきましょう（表示はまだいりません）。',probe:'return typeof total!=="undefined"?total:undefined',req:[['for 文で足していく',x=>/for\s*\(/.test(x.code)],['total が 337 になる',x=>x.ret===337]],hint:'for (let i = 0; i < scores.length; i++) { total = total + scores[i]; }',ans:B('js-5')+'scores.push(100);\nfor (let i = 0; i < scores.length; i++) {\n  total = total + scores[i];\n}\n'},
+ {task:'最後に「合計: 337」と表示しましょう。',hint:'for 文のあとに console.log("合計: " + total); と書きます。'}],
+'js-6':[{pick:{t:['function','add','(','a',',','b',')','{'],x:['=>','return',';']},task:'部品を選んで、2つの値 a と b を受け取る関数 add の1行目を作りましょう。',hint:'function → 関数の名前 → ( 受け取る値をカンマで区切る ) → { の順です。',ans:'// 関数 add を作りましょう\nfunction add(a, b) {\n\n}\n'},
+ {task:'add の中で、a と b を足した結果を <code>return</code> で返しましょう。',req:R('js-6').slice(0,2),hint:'{ } の中に return a + b; と書きます。',ans:'// 関数 add を作りましょう\nfunction add(a, b) {\n  return a + b;\n}\n'},
+ {task:'<code>add(2, 3)</code> の結果を表示しましょう。',hint:'関数の外に console.log(add(2, 3)); と書きます。'}],
+'js-7':[{pick:{t:['if','(','i % 15 === 0',')','{'],x:['i / 15 === 0','i % 15 = 0','}']},task:'15 で割り切れる（あまりが 0）ときの if の1行目を、部品で作りましょう。あまりは <code>%</code> で求めます。',hint:'割り切れる＝あまりが 0 なので i % 15 === 0 です。/ は割り算の答え、= は代入なので違います。',ans:'for (let i = 1; i <= 15; i++) {\n  // ここに条件を書きましょう\n  if (i % 15 === 0) {\n    console.log("FizzBuzz");\n  } else {\n    console.log(i);\n  }\n}\n'},
+ {task:'<code>else if</code> を足して、3 の倍数なら「Fizz」と表示しましょう。',req:[['15行表示される',x=>x.logs.length===15],['3 の倍数が Fizz、15 が FizzBuzz',x=>x.logs[2]==='Fizz'&&x.logs[5]==='Fizz'&&x.logs[14]==='FizzBuzz']],hint:'} else if (i % 3 === 0) { console.log("Fizz"); } を、FizzBuzz の if と else の間に入れます。',ans:'for (let i = 1; i <= 15; i++) {\n  // ここに条件を書きましょう\n  if (i % 15 === 0) {\n    console.log("FizzBuzz");\n  } else if (i % 3 === 0) {\n    console.log("Fizz");\n  } else {\n    console.log(i);\n  }\n}\n'},
+ {task:'5 の倍数なら「Buzz」と表示する else if も足して、完成させましょう。',hint:'else if (i % 5 === 0) { console.log("Buzz"); } を、3 の else if のあとに入れます。'}],
+'js2-1':[{pick:{t:['const','book','=','{','title',':','"はじめてのJS"',',','price',':','1800','}',';'],x:['=','"1800"','[']},task:'部品を選んで、title と price を持つオブジェクト book を1行で作りましょう。{ } の中は「名前: 値」を <code>,</code> で区切ります。',hint:'{ title : "はじめてのJS" , price : 1800 } 。price は数値なので "" で囲みません。',ans:'// オブジェクト book を作りましょう\nconst book = { title: "はじめてのJS", price: 1800 };\n'},
+ {task:'book.title と book.price を使って「〇〇は△△円です」と表示しましょう。'}],
+'js2-2':[{pick:{t:['for','(','const p','of','products',')','{'],x:['in',';','products[]']},task:'部品を選んで、products から1つずつ取り出す for...of の1行目を作りましょう。中で名前を表示する処理は用意してあります。',hint:'for ( const p of products ) { 。取り出した1つが p に入ります。',ans:B('js2-2')+'for (const p of products) {\n  console.log(p.name);\n}\n'},
+ {task:'if を足して、値段（p.price）が 1000 円以上の商品の名前だけを表示しましょう。',hint:'console.log の行を if (p.price >= 1000) { } で囲みます。'}],
+'js2-3':[{pick:{t:['const evens =','nums','.','filter','(','(n) =>','n % 2 === 0',')',';'],x:['map','n % 2 === 1']},task:'部品を選んで、nums から偶数だけを filter で取り出す1行を作りましょう。表示する行は用意してあります。',hint:'偶数は 2 で割ったあまりが 0。nums.filter((n) => n % 2 === 0) です。',ans:B('js2-3')+'const evens = nums.filter((n) => n % 2 === 0);\nconsole.log(evens);\n'},
+ {task:'次に、evens の数をそれぞれ10倍した配列を map で作り、表示しましょう。',hint:'const tens = evens.map((n) => n * 10); console.log(tens);'}],
+'js2-4':[{pick:{t:['const total =','cart','.','reduce','(','(sum, item) =>','sum + item.price * item.count',',','0',')',';'],x:['find','1']},task:'部品を選んで、カートの合計金額を reduce で求める1行を作りましょう。最後の <code>0</code> は「合計のはじめの値」です。',hint:'cart.reduce((sum, item) => sum + item.price * item.count, 0) の形です。',ans:B('js2-4')+'const total = cart.reduce((sum, item) => sum + item.price * item.count, 0);\nconsole.log("合計: " + total + "円");\n'},
+ {task:'次に、find で name が「ノート」の商品を探し、その count を表示しましょう。'}],
+'js2-5':[{pick:{t:['throw','new','Error','(','"0では割れません"',')',';'],x:['return','catch']},task:'b が 0 のときに出すエラーの1行を、部品で作りましょう。if は用意してあります。',hint:'throw new Error("説明") の形です。return だとエラーになりません。',ans:'function divide(a, b) {\n  // b が 0 ならエラーを出す\n  if (b === 0) {\n    throw new Error("0では割れません");\n  }\n  return a / b;\n}\n\n// try / catch で divide(10, 0) を呼びましょう\n'},
+ {task:'try / catch で <code>divide(10, 0)</code> を呼び、catch の中で「エラー: 0では割れません」と表示しましょう。',hint:'try { divide(10, 0); } catch (e) { console.log("エラー: " + e.message); }'}],
+'js2-6':[{pick:{t:['async','function','main','(',')','{'],x:['await','=>']},task:'部品を選んで、async 関数 main の1行目を作りましょう。中身と呼び出しは用意してあります。',hint:'async を function の前につけます。',ans:B('js2-6')+'async function main() {\n  console.log("読み込み中...");\n}\nmain();\n'},
+ {task:'main の中で <code>await wait(1000)</code> で1秒待ってから、「読み込み完了！」と表示しましょう。',hint:'console.log("読み込み中..."); の下に await wait(1000); と console.log("読み込み完了！"); を書きます。'}],
+'js2-7':[{pick:{t:['const res =','await','fetch','(','"https://api.example.com/users"',')',';'],x:['async','.json()']},task:'部品を選んで、ユーザーの一覧を fetch で取りに行く1行を作りましょう。返事が届くまで <code>await</code> で待ちます。',hint:'const res = await fetch("URL"); の形です。',ans:'async function loadUsers() {\n  // ここで fetch しましょう\n  const res = await fetch("https://api.example.com/users");\n}\nloadUsers();\n'},
+ {task:'<code>res.json()</code> で中身を取り出して users に入れ、まずは <code>console.log(users)</code> でまるごと表示してみましょう。',req:[['res.json() で中身を取り出す',x=>/\.json\(\)/.test(x.code)],['ユーザーのデータが表示される',x=>x.logs.some(t=>t.includes('佐藤')&&t.includes('高橋'))]],hint:'const users = await res.json(); console.log(users); と書きます。json() にも await が要ります。',ans:'async function loadUsers() {\n  // ここで fetch しましょう\n  const res = await fetch("https://api.example.com/users");\n  const users = await res.json();\n  console.log(users);\n}\nloadUsers();\n'},
+ {task:'まるごと表示を、全員の <code>name</code> を1行ずつ表示する形に変えましょう。',hint:'console.log(users); を users.forEach((u) => console.log(u.name)); に変えます。'}],
+'js2-8':[{pick:{t:['if','(','!res.ok',')','throw','new Error','(','"取得に失敗しました: " + res.status',')',';'],x:['res.ok','return']},task:'取得に失敗した（<code>res.ok</code> が false の）ときにエラーを出す1行を、部品で作りましょう。<code>!</code> は「〜でない」です。',hint:'if ( !res.ok ) throw new Error ( "取得に失敗しました: " + res.status ) ; の順です。',ans:'async function loadPosts() {\n  // try / catch で囲みましょう\n  const res = await fetch("https://api.example.com/posts");\n  if (!res.ok) throw new Error("取得に失敗しました: " + res.status);\n}\nloadPosts();\n'},
+ {task:'このままだとエラーで止まります。中身を try / catch で囲み、catch の中で <code>e.message</code> を表示しましょう。',hint:'try { …ここまでの2行… } catch (e) { console.log(e.message); }'}],
+'dom-1':[{pick:{t:['const msg =','document','.','querySelector','(','"#msg"',')',';'],x:['"msg"','getElement']},task:'部品を選んで、id が msg の要素を取ってくる1行を作りましょう。id で選ぶときは <code>#</code> をつけます。',hint:'document.querySelector("#msg") です。# がないと id として探せません。',ans:'// #msg を取得して書き換えましょう\nconst msg = document.querySelector("#msg");\n'},
+ {task:'msg の文字（textContent）を「JavaScriptで書き換えました」に変えましょう。',req:R('dom-1').slice(0,1),hint:'msg.textContent = "JavaScriptで書き換えました"; と書きます。',ans:'// #msg を取得して書き換えましょう\nconst msg = document.querySelector("#msg");\nmsg.textContent = "JavaScriptで書き換えました";\n'},
+ {task:'さらに、msg の文字色を blue にしましょう。',hint:'msg.style.color = "blue"; と書きます。'}],
+'dom-2':[{pick:{t:['btn','.','addEventListener','(','"click"',',','() => {'],x:['onclick','"#btn"',')']},task:'部品を選んで、ボタンが押されたときの処理を登録する1行目を作りましょう。中身は用意してあります。',hint:'btn.addEventListener("click", () => { の順です。',ans:B('dom-2')+'btn.addEventListener("click", () => {\n  count = count + 1;\n});\n'},
+ {task:'いまは count が増えても画面は変わりません。押したあと <code>countEl</code> の文字を count に更新しましょう。',hint:'count = count + 1; の次の行に countEl.textContent = count; と書きます。'}],
+'dom-3':[{pick:{t:['out','.','textContent','=','input','.','value','+','"さん、こんにちは！"',';'],x:['-','name','==']},task:'部品を選んで、入力された名前に「さん、こんにちは！」をつけて #out に表示する1行を作りましょう。',hint:'入力欄の文字は input.value で取れます。out.textContent = input.value + "さん、こんにちは！";',ans:B('dom-3')+'btn.addEventListener("click", () => {\n  out.textContent = input.value + "さん、こんにちは！";\n});\n'},
+ {task:'入力が空のときは「名前を入れてください」と表示するように、if を足しましょう。',hint:'if (input.value === "") { out.textContent = "名前を入れてください"; } else { …今の1行… }'}],
+'dom-4':[{pick:{t:['todos','.','forEach','(','(todo) =>','{'],x:['for',';','[]']},task:'部品を選んで、todos を1つずつ取り出す forEach の1行目を作りましょう。いまは中で console.log しています。',hint:'todos.forEach((todo) => { の順です。',ans:B('dom-4')+'todos.forEach((todo) => {\n  console.log(todo);\n});\n'},
+ {task:'console.log の代わりに、li を作って todo の文字を入れ、#list に追加しましょう。',hint:'const li = document.createElement("li"); li.textContent = todo; list.appendChild(li); の3行です。'}],
+'app-1':[{pick:{t:['addBtn','.','addEventListener','(','"click"',',','() => {'],x:['"#add"','onclick']},task:'部品を選んで、追加ボタンが押されたときの処理の1行目を作りましょう。',hint:'addBtn.addEventListener("click", () => { の順です。',ans:B('app-1')+'addBtn.addEventListener("click", () => {\n\n});\n'},
+ {task:'押されたら li を作り、入力欄の文字（input.value）を入れて #list に追加しましょう。',req:R('app-1').slice(0,1),hint:'const li = document.createElement("li"); li.textContent = input.value; list.appendChild(li);',ans:B('app-1')+'addBtn.addEventListener("click", () => {\n  const li = document.createElement("li");\n  li.textContent = input.value;\n  list.appendChild(li);\n});\n'},
+ {task:'追加したら入力欄を空に戻し、空（スペースだけ）の入力は追加しないようにしましょう。',hint:'最初に const text = input.value.trim(); if (text === "") return; と書き、最後に input.value = ""; を足します。'}],
+'app-2':[{pick:{t:['const span =','document','.','createElement','(','"span"',')',';'],x:['querySelector','"#span"']},task:'文字を直接 li に入れる代わりに、span を作って入れる形にします。部品を選んで、span を作る1行を作りましょう。',hint:'document.createElement("span") で新しい span ができます。',ans:sp1},
+ {task:'削除ボタン（button）も作って文字を「削除」にし、li に追加しましょう。',req:R('app-2').slice(0,1),hint:'const del = document.createElement("button"); del.textContent = "削除"; li.appendChild(del);',ans:sp1.replace('  li.appendChild(span);\n','  li.appendChild(span);\n\n  const del = document.createElement("button");\n  del.textContent = "削除";\n  li.appendChild(del);\n')},
+ {task:'span のクリックで li の done クラスを付けたり外したりし、削除ボタンでその li を消しましょう。',hint:'span.addEventListener("click", () => { li.classList.toggle("done"); }); と del.addEventListener("click", () => { li.remove(); }); です。'}],
+'app-3':[{pick:{t:['todos','.','push','(','{ text: text, done: false }',')',';'],x:['pop','{ text: text, done: true }']},task:'部品を選んで、入力した文字を { text, done } の形で todos に追加する1行を作りましょう。追加したばかりなので、まだ完了していません。',hint:'配列に足すのは push。まだ完了していないので done: false です。',ans:a3s},
+ {task:'render の forEach の中で li と span を作り、todo.text を入れて #list に追加しましょう。todo.done なら li に done クラスを付けます。',req:R('app-3').slice(0,1),hint:'const li = document.createElement("li"); if (todo.done) li.classList.add("done"); のあと span を作って li に入れ、list.appendChild(li); します。',ans:a3s.replace('    // ここで li を作りましょう（done なら classList.add("done")）\n\n','    const li = document.createElement("li");\n    if (todo.done) li.classList.add("done");\n\n    const span = document.createElement("span");\n    span.textContent = todo.text;\n    li.appendChild(span);\n    list.appendChild(li);\n')},
+ {task:'span のクリックで todos[i].done を切り替え、削除ボタンで todos から消しましょう。どちらも最後に render() を呼びます。'}],
+'app-4':[{pick:{t:['localStorage','.','setItem','(','"todos"',',','JSON.stringify(todos)',')',';'],x:['getItem','JSON.parse(todos)']},task:'部品を選んで、todos を文字にして localStorage に保存する1行を作りましょう。render() の最初に入れます。',hint:'保存は setItem、配列を文字にするのは JSON.stringify です。',ans:A3.replace('function render() {\n','function render() {\n  localStorage.setItem("todos", JSON.stringify(todos));\n')},
+ {task:'<code>let todos = [];</code> を、保存したデータを読み込む形に変え、ファイルの最後に <code>render();</code> を足しましょう。'}],
+'app-5':[{pick:{t:['const left =','document','.','querySelector','(','"#left"',')',';'],x:['"left"','.left']},task:'部品を選んで、残りの数を出す #left を取ってくる1行を作りましょう。',hint:'id で選ぶので "#left" です。',ans:a5s},
+ {task:'render() の最後で、まだ完了していない数を数えて、#left に「残り N 件」と表示しましょう。',req:[['「残り 2 件」→ 1つ完了で「残り 1 件」',x=>{const d=x.doc;for(const t of ['A','B']){d.querySelector('#todo').value=t;d.querySelector('#add').click()}const a=d.querySelector('#left').textContent.trim()==='残り 2 件';d.querySelector('#list li span').click();return a&&d.querySelector('#left').textContent.trim()==='残り 1 件'}]],hint:'const rest = todos.filter((t) => !t.done).length; left.textContent = "残り " + rest + " 件";',ans:a5s.replace('    list.appendChild(li);\n  });\n}\n','    list.appendChild(li);\n  });\n  const rest = todos.filter((t) => !t.done).length;\n  left.textContent = "残り " + rest + " 件";\n}\n')},
+ {task:'入力欄で Enter を押しても追加できるようにしましょう。日本語の変換中の Enter（e.isComposing）は無視します。'}],
+'html-1':[{pick:{t:['<h1>','はじめてのページ','</h1>'],x:['<p>','</p>','<h1/>']},task:'部品を選んで、「はじめてのページ」という h1 見出しの1行を作りましょう。終わりのタグには <code>/</code> がつきます。',hint:'<h1> → 文字 → </h1> の順です。',ans:'<!-- ここにHTMLを書きましょう -->\n<h1>はじめてのページ</h1>\n'},
+ {task:'次の行に、p タグで自己紹介の段落を1つ書きましょう。',hint:'<p>こんにちは。〇〇です。</p> のように書きます。'}],
+'html-2':[{pick:{t:['<li>','ラーメン','</li>'],x:['<ol>','<il>']},task:'箇条書きの ul は用意しました。部品を選んで、項目を1つ書く li の1行を作りましょう。',hint:'<li> → 文字 → </li> の順です。',ans:'<h2>好きな食べ物</h2>\n<ul>\n  <li>ラーメン</li>\n</ul>\n'},
+ {task:'li をあと2つ足して、好きな食べ物を3つにしましょう（ラーメンは変えてOK）。',req:R('html-2').slice(0,1),hint:'<li>カレー</li> のような行を、</ul> の前に2行足します。',ans:'<h2>好きな食べ物</h2>\n<ul>\n  <li>ラーメン</li>\n  <li>カレー</li>\n  <li>すし</li>\n</ul>\n'},
+ {task:'最後に、href のあるリンク（a タグ）を1つ置きましょう。',hint:'<a href="https://example.com">リンク</a> のように書きます。'}],
+'html-3':[{pick:{t:['h1','{','color',':','red',';','}'],x:['=','"red"','#h1']},task:'部品を選んで、h1 の文字色を red にする CSS の1行を作りましょう。「プロパティ: 値;」を <code>{ }</code> で囲みます。',hint:'h1 { color : red ; } の順です。CSS では = ではなく : を使い、値は "" で囲みません。',ans:'<style>\n  /* ここにCSSを書きましょう */\n  h1 { color: red; }\n</style>\n<h1>赤い見出し</h1>\n<p>この文字を大きくします。</p>'},
+ {task:'次の行に、p の文字の大きさ（font-size）を 20px にする CSS を書きましょう。',hint:'p { font-size: 20px; } と書きます。'}],
+'html-4':[{pick:{t:['background-color',':','lightblue',';'],x:['=','color','"lightblue"']},task:'部品を選んで、.box の背景色を lightblue にする1行を作りましょう。',hint:'background-color : lightblue ; の順です。',ans:'<style>\n  .box {\n    background-color: lightblue;\n  }\n</style>\n<div class="box">わたしの箱</div>'},
+ {task:'次の行に、内側の余白 <code>padding: 20px;</code> を足しましょう。色は好きなものに変えてもOKです。',hint:'background-color の行の下に padding: 20px; と書きます。'}],
+};})();
+all.forEach(l=>{const a=ST[l.id]||[{}],n=a.length;l.steps=a.map((s,i)=>{const z={...s};if(i===n-1){z.task??=l.task;z.req??=l.req;z.hint??=l.hint;z.ans??=l.ans}else{z.req??=[];z.hint??=''}if(!('probe' in z))z.probe=l.probe;return z});l.steps.forEach((z,i)=>{z.start=i?l.steps[i-1].ans:l.start})});
+const strip=t=>String(t).replace(/\s+/g,'');
+function pickIdx(s){const w=strip(s.pick.t.join(''));return s.ans.split('\n').findIndex(t=>strip(t)===w)}
+function pickLine(s){const j=pickIdx(s);return j<0?s.pick.t.join(' '):s.ans.split('\n')[j].trim()}
+let PK=null;
+const IN={
+'js-1':{f:['コードを書く','「実行」を押す','上から1行ずつ動く','結果がコンソールに出る'],h:'プログラムは、書いた順に上から1行ずつ動きます。console.log() は「かっこの中身を画面に出して」というお願いです。',u:['計算の答えや、途中の値を自分の目で確かめられる','うまく動かないとき、どこまで動いたかを調べられる（どんなプログラムでも一番よく使う）']},
+'js-2':{f:['値を箱に入れる','箱に名前をつける','名前で何度も使う'],h:'変数は、値に名前をつけてしまっておく箱です。名前を書くと、その場所に中身が入ったものとして動きます。',u:['名前や点数など、あとで何度も使う値を1か所で管理できる','中身を変えるだけで、表示をまとめて変えられる']},
+'js-3':{f:['条件を調べる','合っていれば A の処理','ちがえば B の処理'],h:'if は「もし〜なら」です。かっこの中が正しいかどうかで、通る道が分かれます。通らなかった方は動きません。',u:['点数で「合格／不合格」を出し分ける','入力が空なら注意を出す、のようにアプリの動きを変える']},
+'js-4':{f:['はじめの値','条件を調べる','中身を動かす','値を1つ進める'],h:'for は、条件が合っている間、同じ処理をくり返します。1回終わるたびに値が1つ進み、条件が合わなくなったら止まります。',u:['1〜100 まで表示する、のような同じ作業を1行の命令で何回でもできる','配列（次のレッスン）の中身を全部順番に処理する']},
+'js-5':{f:['値を順番に並べる','番号（0から）で取り出す','for で全部たどる'],h:'配列は、値を順番に並べてしまう棚です。棚の番号は 0 から始まり、push で後ろに足せます。',u:['点数の一覧から合計や平均を出す','やることリストや商品一覧のような「たくさんのデータ」を扱う']},
+'js-6':{f:['処理に名前をつける','値を渡して呼ぶ','中で計算する','結果を return で返す'],h:'関数は、処理のまとまりに名前をつけたものです。名前を呼ぶと中身が動き、return した値が呼んだ場所に戻ってきます。',u:['同じ計算を何度も書かずに、1回作って使い回す','ボタンを押したときの処理など、大きなプログラムを部品に分けて作る']},
+'js-7':{f:['1〜15 をくり返す','15 で割り切れる？','3 で割り切れる？','5 で割り切れる？'],h:'for のくり返しの中で、if を上から順に調べます。最初に当てはまったものだけが動きます。',u:['くり返しと条件分岐を組み合わせる、プログラムの基本の形が身につく','就職の試験や面接でもよく出る問題に答えられる']},
+'js2-1':{f:['名前: 値 のセット','{ } でまとめる','book.title で取り出す'],h:'オブジェクトは、1つのものについての情報を「名前: 値」でまとめた入れ物です。. のあとに名前を書くと中身を取り出せます。',u:['本や商品、ユーザーなど1つのものの情報をまとめて扱える','Webから届くデータ（fetch のレッスン）はほとんどがこの形']},
+'js2-2':{f:['オブジェクトを配列に並べる','for...of で1つずつ取り出す','if で選ぶ'],h:'オブジェクトを配列に並べると、表のようなデータになります。for...of で1つずつ取り出して、条件に合うものだけを使えます。',u:['商品一覧から 1000 円以上だけを表示する','ネットショップや予約サイトの「絞り込み」と同じしくみ']},
+'js2-3':{f:['配列','filter で選ぶ','map で変える','新しい配列'],h:'filter は条件に合うものだけを残し、map は1つずつ変えた新しい配列を作ります。もとの配列はそのまま残ります。',u:['for を書かずに、短い1行で絞り込みや変換ができる','実際の仕事のコードで毎日のように使う書き方が読めるようになる']},
+'js2-4':{f:['配列','reduce で1つにまとめる','find で1つ探す'],h:'reduce は配列を前から順に足し合わせて1つの値にします。find は条件に合う最初の1つを見つけます。',u:['カートの合計金額を出す','ID や名前から、目的のデータを1つ探す']},
+'js2-5':{f:['try の中を動かす','エラーが起きる','catch で受け止める','止まらずに続く'],h:'エラーが起きるとプログラムは止まってしまいます。try で囲んでおくと、エラーを catch で受け止めて、メッセージを出して続けられます。',u:['おかしな入力が来ても、アプリを止めずに「入力を確かめてください」と出せる','どこで何が起きたかを、自分で分かる形で表示できる']},
+'js2-6':{f:['処理を始める','await で待つ','終わったら次へ'],h:'時間がかかる処理は、終わるのを待たないと先に次の行が動いてしまいます。async をつけた関数の中で await を書くと、終わるまで待ってから次へ進みます。',u:['「読み込み中…」を出してから結果を表示する','次の fetch で、データが届くまで待てるようになる']},
+'js2-7':{f:['URL にお願いを送る','返事を await で待つ','json() で中身に変える','表示する'],h:'fetch は、ほかのサーバーに「データをください」とお願いを送る命令です。届いた返事を json() で JavaScript のデータに変えて使います。',u:['天気やニュースなど、外のデータを取ってきて画面に出す','ログインや投稿のように、サーバーとやりとりするアプリを作る第一歩']},
+'js2-8':{f:['fetch する','res.ok を確かめる','失敗ならエラーを出す','catch で知らせる'],h:'サーバーから「見つかりません」などの返事が来ることもあります。res.ok で成功したかを確かめ、失敗なら自分でエラーを出して catch で知らせます。',u:['通信に失敗しても画面が固まらず、「取得に失敗しました」と出せる','本番のアプリで必ず必要になる、失敗への備えができる']},
+'dom-1':{f:['HTML の要素','querySelector で取る','中身や色を変える','画面が変わる'],h:'JavaScript は、ページの部品（要素）を取ってきて、文字や色を書き換えられます。# をつけると id で探せます。',u:['ボタンや見出しの文字を、プログラムから変える','次のクリックのレッスンと合わせて、動くページを作る']},
+'dom-2':{f:['ボタン','押される','登録した処理が動く','表示を書き換える'],h:'addEventListener で「押されたらこの処理をして」と登録しておくと、押されるたびにその処理が動きます。',u:['押すと数が増えるカウンター','「いいね」ボタンや、メニューの開け閉め']},
+'dom-3':{f:['入力欄に文字','ボタンを押す','input.value で読む','結果を表示'],h:'入力欄の文字は input.value で読めます。ボタンが押されたときに読んで、if で中身を調べてから表示します。',u:['名前を入れるとあいさつが出るフォーム','未入力のときに「入力してください」と出すチェック']},
+'dom-4':{f:['配列','forEach で1つずつ','li を作る','ページに足す'],h:'createElement で新しい部品を作り、appendChild でページに足します。forEach で配列の数だけくり返せば、一覧が自動でできます。',u:['データの数だけリストやカードを自動で並べる','検索結果や商品一覧のような画面を作る']},
+'app-1':{f:['文字を入力','追加を押す','li を作る','リストに足す'],h:'ここからは、入力・クリック・リスト作りを組み合わせて、1つのアプリにしていきます。まずは入力した文字をリストに足すところまで。',u:['ここまでの知識をつなげて、自分のアプリを作れる','ToDo アプリは、ほかのアプリの基本の形（入力→保存→表示）と同じ']},
+'app-2':{f:['li の中に文字とボタン','文字を押す → 完了','削除を押す → 消える'],h:'1つの項目の中に、文字（span）と削除ボタンを入れ、それぞれに「押されたら」の処理を登録します。',u:['項目ごとに「完了」「削除」ができるリスト','メールの削除やお気に入り登録など、項目ごとのボタン']},
+'app-3':{f:['データ（配列）を変える','render() を呼ぶ','画面を作り直す'],h:'画面を直接いじるのをやめて、データ（配列 todos）だけを変え、render() でデータから画面を作り直す形にします。',u:['データと画面がずれない、こわれにくいアプリになる','次の「保存」がかんたんになる（データを保存するだけでよい）']},
+'app-4':{f:['配列','文字に変える','ブラウザに保存','開き直して読み込む'],h:'localStorage はブラウザの中の小さな保存場所です。配列を JSON.stringify で文字にして保存し、開き直したら JSON.parse で戻します。',u:['ページを閉じても ToDo が消えない','設定やゲームのスコアを覚えておく']},
+'app-5':{f:['Enter キー','追加の処理を呼ぶ','残りを数える','「残り N 件」を表示'],h:'追加の処理を関数 addTodo にまとめ、ボタンと Enter キーの両方から呼びます。render のたびに未完了の数を数えて表示します。',u:['キーボードだけでも使える、使いやすいアプリにする','同じ関数をいろいろな場所から呼ぶ作り方が身につく']},
+'html-1':{f:['タグで囲む','ブラウザが読む','見出しや段落として表示'],h:'HTML は「ここは見出し」「ここは段落」と、文字にタグで役目をつける書き方です。ブラウザがそれを読んで画面を作ります。',u:['自分のページの骨組みを書ける','DOM のレッスンで JavaScript が書き換える「部品」が何か分かる']},
+'html-2':{f:['ul で囲む','li を並べる','a でリンクを置く'],h:'ul の中に li を並べると箇条書きになります。a タグに href で行き先を書くと、押せるリンクになります。',u:['メニューや一覧のページを作る','ほかのページへのリンクを置く']},
+'html-3':{f:['どこに','何を','どうする','見た目が変わる'],h:'CSS は「どの部品の・何を・どうする」を書いて見た目を決めます。h1 { color: red; } なら「h1 の・文字色を・赤に」です。',u:['文字の色や大きさを変えて、読みやすいページにする','JavaScript から色を変える（style.color）ときの考え方が分かる']},
+'html-4':{f:['class で印をつける','.box で選ぶ','背景や余白をつける'],h:'class は部品につける印です。CSS で .box と書くと、その印がついた部品だけに見た目をつけられます。',u:['カードやボタンのような「箱」のデザインを作る','同じ class をつけたものを、まとめて同じ見た目にする']}
+};
+all.forEach(l=>{const z=IN[l.id];if(z)l.slides=[{t:'このレッスンのしくみ',intro:z},...l.slides]});
+const introHTML=z=>`<div class="fl" aria-label="動く流れ">${z.f.map((x,i)=>`<span><b>${i+1}</b>${esc(x)}</span>`).join('<i aria-hidden="true">→</i>')}</div><p>${esc(z.h)}</p><h3 class="cu">これを覚えると、できるようになること</h3><ul class="cu">${z.u.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+let cur=null;
+
+function prog(){const d=all.filter(l=>S.done[l.id]).length;$('#prog').textContent=`${d} / ${all.length} レッスン完了`;return d}
+
+function home(){
+  const d=prog();
+  const next=all.find(l=>!S.done[l.id])||all[0];
+  app.innerHTML=`<section class="hero"><div class="wrap hero-in">
+<div><h1>JavaScriptを、<br>書いて覚える。</h1>
+<p>1レッスンは数枚のスライドと、小さな手順に分かれた演習。最初の手順は部品を選んで並べ、そのあとは自分でエディタに書き、手順ごとに自動判定でクリアしていきます。変数・配列・関数から、非同期処理と fetch、最後は ToDo アプリづくりまで、ブラウザひとつで順番に進めます。</p>
+<a class="btn" href="#l-${next.id}">${d?'続きから':'はじめる'}：${esc(next.title)}</a>
+<p class="stat">全 ${all.length} レッスン ・ ${d} 完了</p></div>
+<div class="mock" aria-hidden="true"><div class="tabs"><span>script.js</span><span>プレビュー</span></div><div class="body">
+<pre><span class="k">let</span> count = <span class="s">0</span>;
+<span class="k">const</span> btn = document
+  .<span class="f">querySelector</span>(<span class="s">"#btn"</span>);
+
+btn.<span class="f">addEventListener</span>(<span class="s">"click"</span>, () =&gt; {
+  count++;
+  out.textContent = count;
+});
+<span class="c">// 押すたびに増える</span></pre>
+<div class="pv"><h3>カウンター</h3><p>カウント: 3</p><button tabindex="-1">+1</button><span class="badge">クリア！</span></div></div></div>
+</div></section>
+<section class="wrap courses">${C.map(c=>{const n=c.lessons.length,k=c.lessons.filter(l=>S.done[l.id]).length;return `<article class="course" style="--c:${c.color}"><div class="ch"><span class="tag">${c.short}</span><h2>${c.name}</h2><p>${c.desc}</p><div class="bar"><i style="width:${k/n*100}%"></i></div><small>${k} / ${n} 完了</small></div>
+<ol class="ls">${c.lessons.map((l,i)=>`<li><a href="#l-${l.id}" class="${S.done[l.id]?'done':''}"><span class="n">${S.done[l.id]?'✓':i+1}</span>${esc(l.title)}</a></li>`).join('')}</ol></article>`}).join('')}</section>`;
+}
+
+function lesson(l,phase,step){
+  const c=l.course;
+  const crumb=`<nav class="crumb"><a href="#home">コース一覧</a> ／ ${c.name} ／ ${esc(l.title)}</nav>`;
+  if(phase==='slides'){
+    cur={l,phase,step};prog();
+    const s=l.slides[step],last=step===l.slides.length-1;
+    app.innerHTML=`<div class="wrap lesson">${crumb}<article class="slide"><div class="dots">${l.slides.map((_,i)=>`<i class="${i<=step?'on':''}"></i>`).join('')}</div>
+<h2>${s.t}</h2>${s.intro?introHTML(s.intro):`<p>${s.b||''}</p>`}${s.c?`<pre class="code">${esc(s.c)}</pre>`:''}
+<div class="snav"><button id="prev" ${step?'':'disabled'}>戻る</button><span class="sp"></span><button class="link" id="skip">演習へ進む</button><button class="btn" id="next">${last?'演習をはじめる':'次へ'}</button></div></article></div>`;
+    $('#prev').onclick=()=>step&&lesson(l,'slides',step-1);
+    $('#next').onclick=()=>last?lesson(l,'work'):lesson(l,'slides',step+1);
+    $('#skip').onclick=()=>lesson(l,'work');
+    $('#next').focus({preventScroll:true});
+    return;
+  }
+  const n=l.steps.length,done=!!S.done[l.id];
+  const mx=Math.min(n-1,Math.max(S.mx[l.id]||0,done?n-1:0));
+  let k=step??S.st[l.id]??(done?n-1:0);k=Math.min(Math.max(+k||0,0),mx);
+  S.st[l.id]=k;save();
+  const s=l.steps[k],L=c.lang,P=!!s.pick;
+  cur={l,phase,step:k,s};prog();
+  const reqs=P?[['部品を正しい順に並べて、1行を完成させる']]:s.req;
+  const ed=P?`<section class="panel ed"><div class="bar2"><span>${c.file}</span><span class="sp"></span><button id="reset">やり直す</button></div>
+<div class="pk" id="pk"></div><div class="pool" id="pool"></div>
+<div class="acts"><button class="btn" id="check">判定する</button></div></section>`
+:`<section class="panel ed"><div class="bar2"><span>${c.file}</span><span class="sp"></span><button id="reset">この手順の最初に戻す</button></div>
+<textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="コードエディタ"></textarea>
+<div class="acts"><button id="run">実行 (Ctrl+Enter)</button><button class="btn" id="check">判定する</button></div></section>`;
+  app.innerHTML=`<div class="wrap lesson">${crumb}<div class="work">
+<section class="panel task"><p class="lbl">課題 ・ 手順 ${k+1} / ${n}${P?' ・ 部品を選んで並べる':' ・ 自分で書く'}</p><h2>${esc(l.title)}</h2>
+<ol class="stp" id="stp" aria-label="手順">${l.steps.map((z,i)=>{const y=(i<mx||done)&&i!==k;return `<li><button data-i="${i}" class="${i===k?'on':''}${y?' y':''}" ${i<=mx?'':'disabled'} aria-label="手順 ${i+1}${y?'（クリア済み）':''}">${y?'✓':i+1}</button></li>`}).join('')}</ol>
+<p>${s.task}</p>
+<ul class="req" id="req">${reqs.map(r=>`<li>${esc(r[0])}</li>`).join('')}</ul><div id="sok"></div><p class="msg" id="msg" role="status"></p><div id="diff"></div>
+${l.html?`<details ${P?'':'open'}><summary>このページのHTML</summary><pre class="code fixed">${esc(l.html)}</pre></details>`:''}
+${s.hint?`<details><summary>ヒント</summary><p>${esc(s.hint)}</p></details>`:''}
+<details id="ansd"><summary>答えを見る</summary><pre class="code fixed">${esc(P?pickLine(s):s.ans)}</pre><button id="copyans">${P?'答えを並べる':'エディタに写す'}</button></details>
+<button id="back">解説を見直す</button></section>
+${ed}
+<section class="panel out">${L!=='js'?`<div class="bar2"><span>プレビュー</span></div><iframe id="pv" sandbox="allow-same-origin" title="プレビュー"></iframe>`:''}
+${L!=='html'?`<div class="bar2"><span>コンソール</span></div><pre class="con" id="con"><span class="m">${P?'部品を並べて「判定する」を押すと、この行を足したコードの結果がここに出ます':'「実行」を押すと、ここに結果が出ます'}</span></pre>`:''}</section>
+</div></div>`;
+  document.querySelectorAll('#stp button').forEach(b=>b.onclick=()=>lesson(l,'work',+b.dataset.i));
+  $('#check').onclick=check;
+  $('#back').onclick=()=>lesson(l,'slides',0);
+  if(P){
+    const w=s.pick.t,pool=[...w,...(s.pick.x||[])];
+    let o;for(let t=0;t<8;t++){o=pool.map((_,i)=>i);for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}if(o.some((v,i)=>v!==i))break}
+    PK={pool:o.map(i=>pool[i]),used:[]};
+    drawPick();
+    $('#reset').onclick=()=>{PK.used=[];PK.sel=-1;drawPick()};
+    $('#copyans').onclick=()=>{const u=[];w.forEach(t=>{const i=PK.pool.findIndex((p,j)=>p===t&&!u.includes(j));u.push(i)});PK.used=u;PK.sel=-1;drawPick()};
+    if(L!=='js')run(s.start);
+    return;
+  }
+  const ta=$('#code');
+  ta.value=S.code[l.id]??s.start;
+  ta.oninput=()=>{S.code[l.id]=ta.value;save()};
+  ta.onkeydown=e=>{
+    if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();run()}
+    else if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();ta.setRangeText('  ',ta.selectionStart,ta.selectionEnd,'end');ta.oninput()}
+  };
+  $('#run').onclick=()=>run();
+  $('#reset').onclick=()=>{ta.value=s.start;ta.oninput();run()};
+  $('#copyans').onclick=()=>{ta.value=s.ans;ta.oninput();ta.focus()};
+  if(L!=='js'||S.code[l.id])run();
+}
+
+function drawPick(){
+  const s=cur.s,a=s.ans.replace(/\n$/,'').split('\n');let j=pickIdx(s);if(j<0)j=a.length;
+  const ind=j<a.length?a[j].match(/^\s*/)[0].length:0,bf=a.slice(0,j).join('\n'),af=a.slice(j+1).join('\n');
+  const U=PK.used,sel=PK.sel??-1;
+  $('#pk').innerHTML=`${bf?`<pre class="pkc">${esc(bf)}</pre>`:''}<div class="pkl" id="line" style="margin-left:${ind}ch" aria-label="組み立て中の行">${U.length?U.map((p,i)=>`<button class="chip${i===sel?' sel':''}" data-u="${i}" aria-pressed="${i===sel}" aria-label="${i+1}個目 ${esc(PK.pool[p])}">${esc(PK.pool[p])}</button>`).join('')+'<i class="mk" id="mk" hidden></i>':'<span class="ph">下の部品をタップして、ここに並べましょう</span>'}</div>${sel>=0?`<div class="mv" id="mv"><span>「${esc(PK.pool[U[sel]])}」を</span><button id="mvl" ${sel?'':'disabled'}>◀ 左へ</button><button id="mvr" ${sel<U.length-1?'':'disabled'}>右へ ▶</button><button id="mvx">外す</button></div>`:(U.length>1?'<p class="mvh">並べた部品は、ドラッグで動かせます。行の外へドラッグすると外れます。タップすると左右に動かすボタンが出ます。</p>':'')}${af?`<pre class="pkc">${esc(af)}</pre>`:''}`;
+  $('#pool').innerHTML=`<p class="pool-l">部品（タップで上の行の最後に足す）</p>`+PK.pool.map((t,i)=>{const u=U.includes(i);return `<button class="chip${u?' u':''}" data-p="${i}" ${u?'tabindex="-1" aria-hidden="true"':''}>${esc(t)}</button>`}).join('');
+  document.querySelectorAll('#pool .chip').forEach(b=>b.onclick=()=>{const i=+b.dataset.p;if(U.includes(i))return;U.push(i);PK.sel=-1;drawPick()});
+  const mv=(i,d)=>{const t=i+d;if(t<0||t>=U.length)return;[U[i],U[t]]=[U[t],U[i]];PK.sel=t;drawPick();$(`#line .chip[data-u="${t}"]`)?.focus()};
+  if(sel>=0){$('#mvl').onclick=()=>mv(sel,-1);$('#mvr').onclick=()=>mv(sel,1);$('#mvx').onclick=()=>{U.splice(sel,1);PK.sel=-1;drawPick()}}
+  const line=$('#line'),mk=$('#mk');
+  document.querySelectorAll('#line .chip').forEach(b=>{
+    const i=+b.dataset.u;
+    b.onkeydown=e=>{
+      if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();mv(i,e.key==='ArrowLeft'?-1:1)}
+      else if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();U.splice(i,1);PK.sel=-1;drawPick()}
+    };
+    b.onclick=e=>{if(e.detail===0){PK.sel=sel===i?-1:i;drawPick();$(`#line .chip[data-u="${i}"]`)?.focus()}};
+    b.addEventListener('pointerdown',e=>{
+      if(e.button)return;
+      const x0=e.clientX,y0=e.clientY;let drag=false,to=i,out=false;
+      try{b.setPointerCapture(e.pointerId)}catch(_){}
+      const others=()=>[...line.querySelectorAll('.chip')].filter(c=>c!==b);
+      const spot=(x,y)=>{const cs=others();let k=0;for(const c of cs){const r=c.getBoundingClientRect();if(y>r.bottom||(y>=r.top&&x>r.left+r.width/2))k++}return {k,cs}};
+      const move=ev=>{
+        const dx=ev.clientX-x0,dy=ev.clientY-y0;
+        if(!drag&&Math.hypot(dx,dy)<6)return;
+        drag=true;b.classList.add('drag');b.style.transform=`translate(${dx}px,${dy}px)`;
+        const L=line.getBoundingClientRect();
+        out=ev.clientX<L.left-16||ev.clientX>L.right+16||ev.clientY<L.top-16||ev.clientY>L.bottom+16;
+        b.classList.toggle('rm',out);$('#pool').classList.toggle('drop',out);
+        if(out){mk.hidden=true;return}
+        const {k,cs}=spot(ev.clientX,ev.clientY);to=k;
+        const ref=cs[k]||cs[cs.length-1];
+        if(ref){const r=ref.getBoundingClientRect();mk.hidden=false;mk.style.left=(cs[k]?r.left-4:r.right+2)-L.left+'px';mk.style.top=r.top-L.top+'px';mk.style.height=r.height+'px'}
+      };
+      const end=ev=>{
+        b.removeEventListener('pointermove',move);b.removeEventListener('pointerup',end);b.removeEventListener('pointercancel',end);
+        if(!drag){if(ev.type==='pointerup'){PK.sel=sel===i?-1:i;drawPick()}return}
+        if(ev.type==='pointercancel'){$('#pool').classList.remove('drop');drawPick();return}
+        $('#pool').classList.remove('drop');
+        if(out){U.splice(i,1);PK.sel=-1;drawPick();return}
+        const [v]=U.splice(i,1);U.splice(to,0,v);PK.sel=-1;drawPick();
+      };
+      b.addEventListener('pointermove',move);b.addEventListener('pointerup',end);b.addEventListener('pointercancel',end);
+    });
+  });
+  const r=$('#req')?.children[0];if(r)r.className='';
+  $('#msg').textContent='';
+}
+
+async function checkPick(l,s,k){
+  const got=PK.used.map(i=>PK.pool[i]);
+  const alts=[s.pick.t,...(s.pick.alt||[])];alts.slice().forEach(a=>{if(a[a.length-1]===';')alts.push(a.slice(0,-1))});
+  const ok=alts.some(a=>a.length===got.length&&a.every((t,i)=>t===got[i]));
+  const li=$('#req').children[0],msg=$('#msg');
+  li.className=ok?'y':'n';
+  if(ok){
+    const w=strip(s.pick.t.join('')),c=S.code[l.id];
+    if(c===undefined||!strip(c).includes(w)){S.code[l.id]=s.ans;save()}
+    await run(s.ans);
+    if(cur.l!==l||cur.step!==k)return;
+    stepPass(l,k);return;
+  }
+  if(!got.length){msg.textContent='下の部品をタップして並べましょう。';return}
+  let p=0;for(const a of alts){let q=0;while(q<got.length&&q<a.length&&got[q]===a[q])q++;p=Math.max(p,q)}
+  msg.textContent=p===got.length?`${p}個目までは合っています。続きの部品を選びましょう。`:`${p?`${p}個目までは合っています。`:''}${p+1}個目の「${got[p]}」を見直しましょう。`;
+}
+
+function stepPass(l,k){
+  const n=l.steps.length;
+  $('#msg').textContent='';$('#diff').innerHTML='';
+  const b=$(`#stp button[data-i="${k}"]`);if(b){b.classList.add('y')}
+  if(k>=n-1){S.done[l.id]=true;S.mx[l.id]=n-1;save();prog();clear(l);return}
+  S.mx[l.id]=Math.max(S.mx[l.id]||0,k+1);save();
+  const nb=$(`#stp button[data-i="${k+1}"]`);if(nb)nb.disabled=false;
+  $('#sok').innerHTML=`<div class="sok"><span>正解！ 手順 ${k+1} クリア</span><button class="btn" id="nextstep">次の手順へ（${k+2} / ${n}）</button></div>`;
+  $('#nextstep').onclick=()=>lesson(l,'work',k+1);
+  $('#nextstep').focus({preventScroll:true});
+}
+
+const fmt=v=>typeof v==='string'?v:v===undefined?'undefined':typeof v==='function'?'[関数]':(()=>{try{return JSON.stringify(v)}catch(e){return String(v)}})();
+
+function showCon(logs,err){
+  const con=$('#con');if(!con)return;
+  con.innerHTML=logs.map(esc).join('\n')+(err?`${logs.length?'\n':''}<span class="e">エラー: ${esc(err)}</span>`:'')||'<span class="m">（何も表示されませんでした）</span>';
+}
+
+const AF=Object.getPrototypeOf(async function(){}).constructor;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const en=e=>e&&e.name?e.name+': '+e.message:String(e);
+const API={'https://api.example.com/users':[{id:1,name:'佐藤',email:'sato@example.com'},{id:2,name:'鈴木',email:'suzuki@example.com'},{id:3,name:'高橋',email:'takahashi@example.com'}]};
+API['https://api.example.com/users/1']=API['https://api.example.com/users'][0];
+const fakeFetch=async u=>{await sleep(300);const d=API[String(u).replace(/\/$/,'')];return {ok:!!d,status:d?200:404,statusText:d?'OK':'Not Found',json:async()=>{if(!d)throw new SyntaxError('Unexpected token N in JSON');return JSON.parse(JSON.stringify(d))},text:async()=>d?JSON.stringify(d):'Not Found'}};
+const stores={};
+const store=id=>{if(stores[id])return stores[id];const m=new Map();return stores[id]={getItem:k=>m.has(String(k))?m.get(String(k)):null,setItem:(k,v)=>{m.set(String(k),String(v))},removeItem:k=>{m.delete(String(k))},clear:()=>m.clear(),get length(){return m.size}}};
+let live=null;
+addEventListener('unhandledrejection',e=>{if(live){e.preventDefault();live.err=en(e.reason);live.paint()}});
+
+async function exec(code,probe,doc,win,quiet){
+  const r={logs:[],err:null,ret:undefined};let pend=0;
+  r.paint=()=>{if(live===r)showCon(r.logs,r.err)};
+  if(!quiet)live=r;
+  const p=(...a)=>{r.logs.push(a.map(fmt).join(' '));r.paint()};
+  const cons={log:p,info:p,warn:p,error:p};
+  const st=(fn,ms,...a)=>{pend++;return setTimeout(()=>{pend--;try{fn(...a)}catch(e){r.err=en(e);r.paint()}},ms)};
+  const ft=async(u,o)=>{pend++;try{return await fakeFetch(u,o)}finally{pend--}};
+  try{r.ret=await new AF('console','document','window','setTimeout','fetch','localStorage',code+'\n;'+(probe||''))(cons,doc||document,win||window,st,ft,store(cur.l.id))}
+  catch(e){r.err=en(e)}
+  for(let t=0;pend>0&&t<160;t++)await sleep(50);
+  await sleep(40);
+  r.paint();
+  return r;
+}
+
+function load(src){
+  const pv=$('#pv');
+  return new Promise(res=>{pv.onload=()=>{pv.onload=null;res([pv.contentDocument,pv.contentWindow])};pv.srcdoc=(src||' ')+'\n<!-- '+Date.now()+' -->'});
+}
+
+async function run(code){
+  const {l,s}=cur,L=l.course.lang;code=code??$('#code').value;
+  const busy=$('#run');if(busy)busy.disabled=true;
+  try{
+    if(L==='js'){$('#con').innerHTML='<span class="m">実行中…</span>';return {...await exec(code,s.probe),code}}
+    const [doc,win]=await load(L==='html'?code:l.html);
+    if(L==='html')return {doc,win,code,logs:[]};
+    return {...await exec(code,s.probe,doc,win),doc,win,code};
+  }finally{if(busy)busy.disabled=false}
+}
+
+async function check(){
+  const {l,s,step:k}=cur;const btn=$('#check');btn.disabled=true;
+  if(s.pick){try{await checkPick(l,s,k)}finally{btn.disabled=false}return}
+  if(stores[l.id])stores[l.id].clear();
+  const x=await run();x.rerun=()=>run();
+  const ok=[];
+  for(const r of s.req){try{ok.push(!!(await r[1](x)))}catch(e){ok.push(false)}}
+  btn.disabled=false;
+  if(cur.l!==l||cur.step!==k)return;
+  [...$('#req').children].forEach((li,i)=>li.className=ok[i]?'y':'n');
+  const msg=$('#msg');
+  if(ok.every(Boolean))stepPass(l,k);
+  else{$('#sok').innerHTML='';msg.textContent=x.err?'エラーが出ています。コンソールを確認しましょう。':'あと少し。赤い項目を見直しましょう。';showDiff(l,x)}
+}
+
+const lines=s=>s.split('\n').map(t=>t.trim()).filter(t=>t&&!t.startsWith('//')&&!t.startsWith('<!--'));
+function ldiff(a,b){
+  const n=a.length,m=b.length,d=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)d[i][j]=a[i]===b[j]?d[i+1][j+1]+1:Math.max(d[i+1][j],d[i][j+1]);
+  const o=[];let i=0,j=0;
+  while(i<n&&j<m){if(a[i]===b[j]){o.push([' ',a[i]]);i++;j++}else if(d[i+1][j]>=d[i][j+1])o.push(['-',a[i++]]);else o.push(['+',b[j++]])}
+  while(i<n)o.push(['-',a[i++]]);while(j<m)o.push(['+',b[j++]]);
+  return o;
+}
+async function showDiff(l,x){
+  const box=$('#diff');if(!box)return;const s=cur.s;
+  let h='';
+  if(l.course.lang==='js'&&!x.err){
+    const a=await exec(s.ans,'',null,null,true);
+    if(cur.l!==l||cur.s!==s)return;
+    const n=Math.max(a.logs.length,x.logs.length),rows=[];
+    for(let i=0;i<n;i++){const y=x.logs[i],z=a.logs[i];if(y!==z)rows.push(`<tr><td>${i+1}行目</td><td class="dy">${y===undefined?'（なし）':esc(y)}</td><td class="dz">${z===undefined?'（なし）':esc(z)}</td></tr>`)}
+    if(rows.length)h+=`<p class="dh">表示の違い</p><div class="scroll"><table class="dt"><tr><th></th><th>あなた</th><th>正解</th></tr>${rows.slice(0,8).join('')}</table></div>`;
+  }
+  const df=ldiff(lines(x.code),lines(s.ans));
+  if(df.some(r=>r[0]!==' '))h+=`<details class="dd"><summary>答えとのコードの違い</summary><p class="dn">赤はあなたのコードだけにある行、緑は答えと比べて行が足りない場所です（中身は出しません）。答えは一例なので、書き方が違っても正解になることがあります。</p><pre class="code fixed dc">${df.reduce((o,[k,t])=>{const p=o[o.length-1];if(k==='+'){if(p&&p.m)p.n++;else o.push({m:1,n:1})}else o.push({k,t});return o},[]).map(r=>r.m?`<span class="dp">+ （ここに ${r.n} 行たりません）</span>`:`<span class="${r.k==='-'?'dm':''}">${r.k} ${esc(r.t)}</span>`).join('')}</pre></details>`;
+  box.innerHTML=h;
+}
+
+function clear(l){
+  const i=all.indexOf(l),nx=all[i+1];
+  const ov=document.createElement('div');ov.className='ov';ov.id='ok';
+  ov.innerHTML=`<div class="okbox" role="dialog" aria-modal="true" aria-labelledby="okh"><h2 id="okh">クリア！</h2><p>「${esc(l.title)}」を完了しました。</p><div class="row">${nx?`<a class="btn" href="#l-${nx.id}">次へ：${esc(nx.title)}</a>`:''}<a class="btn" style="background:var(--panel);color:var(--ink);border-color:var(--line)" href="#home">コース一覧</a><button id="stay">このまま続ける</button></div></div>`;
+  document.body.appendChild(ov);
+  $('#stay').onclick=()=>ov.remove();
+  ov.onclick=e=>{if(e.target===ov)ov.remove()};
+  (ov.querySelector('a.btn')||$('#stay')).focus();
+}
+
+const KG=[
+['文の区切り・まとめる記号',[
+[';','セミコロン','「この命令はここで終わり」という区切り。日本語の「。」と同じ役目。','let a = 1;\nconsole.log(a);'],
+['( )','丸かっこ','①関数に渡す値を入れる ②if や for の条件を入れる ③計算の順番を先にする。','console.log("こんにちは");\nif (a > 0) { }\n(1 + 2) * 3  // 9'],
+['{ }','波かっこ','①まとまった処理（ブロック）を囲む。if や関数の中身 ②オブジェクト（名前と値のセット）を作る。','if (a > 0) {\n  console.log("正");\n}\nconst user = { name: "佐藤", age: 20 };'],
+['[ ]','角かっこ','①配列（値を順番に並べた箱）を作る ②配列の何番目かを取り出す。番号は0から。','const fruits = ["りんご", "みかん"];\nfruits[0]  // "りんご"'],
+[',','カンマ','並べたものの区切り。配列の要素や、関数に渡す値の間に入れる。','[1, 2, 3]\nMath.max(4, 9)'],
+['.','ドット','「〜の」。オブジェクトの中身や、使える機能を呼び出す。','user.name      // "佐藤"\nfruits.length  // 2'],
+[':','コロン','オブジェクトの「名前: 値」をつなぐ。','{ name: "佐藤" }']]],
+['文字の記号',[
+['" "  \' \'','ダブル・シングルクォート','中身を「文字」として扱う。どちらを使っても同じ。','"こんにちは"\n\'こんにちは\''],
+['` `','バッククォート','文字の中に ${ } で変数を埋め込める。','const name = "佐藤";\n`こんにちは、${name}さん`'],
+['//','コメント','この行のここから後ろはメモ。実行されない。','// ここは無視される'],
+['/* */','複数行コメント','囲んだ部分はすべてメモになる。','/* 何行でも\n   書ける */']]],
+['計算・代入',[
+['=','代入','右の値を左の変数に入れる。「等しい」ではない。','let a = 5;'],
+['+ - * /','四則演算','足す・引く・かける・割る。+ は文字をつなぐのにも使う。','3 * 4      // 12\n"あ" + "い" // "あい"'],
+['%','あまり','割り算のあまり。偶数かどうかの判定によく使う。','10 % 3  // 1'],
+['+= ++','足して入れる','a += 2 は a = a + 2 と同じ。a++ は1増やす。','a += 2;\na++;']]],
+['比べる・条件',[
+['===','等しい','左と右が同じなら true。== もあるが === を使う。','a === 5'],
+['!==','等しくない','違うなら true。','a !== 0'],
+['< > <= >=','大小','より小さい・大きい・以下・以上。','age >= 20'],
+['&&','かつ','両方 true のときだけ true。','a > 0 && a < 10'],
+['||','または','どちらか一方でも true なら true。','x === 1 || x === 2'],
+['!','否定','true と false を逆にする。','!true  // false'],
+['? :','三項演算子','「条件 ? はいのとき : いいえのとき」を1行で書く。','a > 0 ? "正" : "負"']]],
+['関数',[
+['=>','アロー','短く関数を作る書き方。左が受け取る値、右が処理。','const double = x => x * 2;\ndouble(3)  // 6'],
+['...','スプレッド','配列やオブジェクトの中身を広げる。','[...[1, 2], 3]  // [1, 2, 3]']]],
+['HTML・CSS',[
+['< >','タグ','HTMLの部品の始まりと終わり。終わりは </ >。','<p>文章</p>'],
+['{ ; }','CSSの書き方','{ } の中に「プロパティ: 値;」を並べる。; で区切る。','p { color: red; font-size: 20px; }'],
+['# .','CSSの選び方','# は id、. は class の要素を選ぶ。','#title { }\n.btn { }']]]];
+function kigo(){
+  $('#app').innerHTML=`<div class="wrap kg"><div class="crumb"><a href="#home">コース一覧</a> / 記号の意味</div><h1>記号の意味</h1><p>コードに出てくる記号の役目です。わからない記号があったら、ここで確認しましょう。</p>${KG.map(([g,items])=>`<h2>${esc(g)}</h2><div class="kgl">${items.map(([s,n,d,e])=>`<div class="kgi"><div class="kgs">${esc(s)}</div><div><b>${esc(n)}</b><p>${esc(d)}</p><pre class="code">${esc(e)}</pre></div></div>`).join('')}</div>`).join('')}</div>`;
+}
+
+function route(){
+  $('#ok')?.remove();
+  const h=location.hash.slice(1);
+  const l=h.startsWith('l-')&&byId(h.slice(2));
+  if(h==='kigo')kigo();else if(l)lesson(l,'slides',0);else home();
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+addEventListener('keydown',e=>{
+  if(e.key==='Escape')$('#ok')?.remove();
+  if(!cur||cur.phase!=='slides'||location.hash.slice(1)!=='l-'+cur.l.id||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
+  if(e.key==='ArrowRight')$('#next')?.click();
+  if(e.key==='ArrowLeft')$('#prev')?.click();
+});
+route();
+}
+</script>
+</body>
+</html>
